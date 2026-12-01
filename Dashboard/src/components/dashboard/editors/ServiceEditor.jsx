@@ -7,12 +7,13 @@ import GalleryField from "@/components/dashboard/GalleryField";
 import RepeaterField from "@/components/dashboard/RepeaterField";
 import PageHeader from "@/components/dashboard/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { logActivity } from "@/lib/activity";
 import { slugify } from "@/lib/format";
-import { Loader2, Save } from "lucide-react";
+import { ArrowDown, ArrowUp, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 const BLANK = {
@@ -20,6 +21,7 @@ const BLANK = {
   slug: "",
   short_description: "",
   full_description: "",
+  key_features: [],
   icon: "Building2",
   card_image: "",
   hero_image: "",
@@ -75,6 +77,9 @@ export default function ServiceEditor({ serviceId, user }) {
             const overview_image = record.overview_image ?? record.overviewImage ?? "";
             const short_description = record.short_description ?? record.shortDescription ?? "";
             const full_description = record.full_description ?? record.fullDescription ?? "";
+            const key_features = Array.isArray(record.key_features ?? record.keyFeatures)
+              ? (record.key_features ?? record.keyFeatures)
+              : [];
             const display_order = record.display_order ?? record.displayOrder ?? 0;
             setForm({
               ...BLANK,
@@ -89,6 +94,8 @@ export default function ServiceEditor({ serviceId, user }) {
               shortDescription: short_description,
               full_description,
               fullDescription: full_description,
+              key_features,
+              keyFeatures: key_features,
               display_order,
               displayOrder: display_order,
             });
@@ -116,6 +123,8 @@ export default function ServiceEditor({ serviceId, user }) {
       if (key === "overviewImage") next.overview_image = value;
       if (key === "short_description") next.shortDescription = value;
       if (key === "full_description") next.fullDescription = value;
+      if (key === "key_features") next.keyFeatures = value;
+      if (key === "keyFeatures") next.key_features = value;
       if (key === "display_order") next.displayOrder = value;
       return next;
     });
@@ -152,6 +161,12 @@ export default function ServiceEditor({ serviceId, user }) {
         shortDescription: form.short_description || form.shortDescription || "",
         full_description: form.full_description || form.fullDescription || "",
         fullDescription: form.full_description || form.fullDescription || "",
+        key_features: (Array.isArray(form.key_features) ? form.key_features : [])
+          .map((item) => (typeof item === "string" ? item.trim() : String(item ?? "").trim()))
+          .filter(Boolean),
+        keyFeatures: (Array.isArray(form.key_features) ? form.key_features : [])
+          .map((item) => (typeof item === "string" ? item.trim() : String(item ?? "").trim()))
+          .filter(Boolean),
         display_order: Number(form.display_order ?? form.displayOrder ?? 0),
         displayOrder: Number(form.display_order ?? form.displayOrder ?? 0),
         published: publishValue === undefined ? !!form.published : publishValue,
@@ -225,6 +240,83 @@ export default function ServiceEditor({ serviceId, user }) {
               <Field label="Lucide icon name" value={form.icon} onChange={(v) => set("icon", v)} hint="e.g. Building2, Truck, SearchCheck, Monitor" />
             </div>
             <ImageField label="Card image" value={form.card_image} folder="Services" onChange={(v) => set("card_image", v)} />
+            <div className="space-y-2 pt-1">
+              <Label className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                Card Key Features (Bullet Points)
+              </Label>
+              <p className="text-xs text-muted-foreground">
+                Checkmark points displayed on the service card on the homepage.
+              </p>
+              <div className="space-y-2">
+                {(form.key_features || []).length === 0 && (
+                  <p className="rounded-md border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground">
+                    No key points added yet. Add up to 4–5 bullet points for the service card.
+                  </p>
+                )}
+                {(form.key_features || []).map((point, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <span className="w-6 text-center text-[11px] font-semibold text-muted-foreground">#{index + 1}</span>
+                    <Input
+                      value={point ?? ""}
+                      placeholder="e.g. Master-planned residential & commercial complexes"
+                      onChange={(e) => {
+                        const next = [...(form.key_features || [])];
+                        next[index] = e.target.value;
+                        set("key_features", next);
+                      }}
+                      className="h-9 flex-1 text-sm"
+                    />
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="h-8 w-8 shrink-0"
+                      disabled={index === 0}
+                      onClick={() => {
+                        const next = [...(form.key_features || [])];
+                        const [moved] = next.splice(index, 1);
+                        next.splice(index - 1, 0, moved);
+                        set("key_features", next);
+                      }}
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="h-8 w-8 shrink-0"
+                      disabled={index === (form.key_features || []).length - 1}
+                      onClick={() => {
+                        const next = [...(form.key_features || [])];
+                        const [moved] = next.splice(index, 1);
+                        next.splice(index + 1, 0, moved);
+                        set("key_features", next);
+                      }}
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="h-8 w-8 shrink-0 text-destructive"
+                      onClick={() => set("key_features", (form.key_features || []).filter((_, i) => i !== index))}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => set("key_features", [...(form.key_features || []), ""])}
+              >
+                <Plus className="mr-1.5 h-3.5 w-3.5" /> Add key point
+              </Button>
+            </div>
             <div className="flex flex-wrap items-center gap-6 pt-1">
               <div className="flex items-center gap-2">
                 <Switch checked={!!form.featured} onCheckedChange={(v) => set("featured", v)} />
