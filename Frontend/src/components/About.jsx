@@ -1,8 +1,8 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { apiClient } from '../api/client';
+import React, { useRef, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { apiClient } from "../api/client";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +20,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
       setPageData(initialPageData);
     } else {
       let isMounted = true;
-      apiClient.getPage('home').then((data) => {
+      apiClient.getPage("home").then((data) => {
         if (data && isMounted) setPageData(data);
       });
       return () => {
@@ -35,22 +35,22 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
       if (mainPhotoRef.current && insetPhotoRef.current) {
         gsap.to(mainPhotoRef.current, {
           y: 28,
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
+            start: "top bottom",
+            end: "bottom top",
             scrub: 1.2,
           },
         });
 
         gsap.to(insetPhotoRef.current, {
           y: -22,
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
+            start: "top bottom",
+            end: "bottom top",
             scrub: 1.5,
           },
         });
@@ -65,12 +65,12 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
             opacity: 1,
             x: 0,
             duration: 0.85,
-            ease: 'power3.out',
+            ease: "power3.out",
             scrollTrigger: {
               trigger: copyRef.current,
-              start: 'top 82%',
+              start: "top 82%",
             },
-          }
+          },
         );
       }
 
@@ -84,12 +84,12 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
             y: 0,
             duration: 0.6,
             stagger: 0.1,
-            ease: 'power2.out',
+            ease: "power2.out",
             scrollTrigger: {
               trigger: listRef.current,
-              start: 'top 85%',
+              start: "top 85%",
             },
-          }
+          },
         );
       }
     }, sectionRef);
@@ -100,7 +100,8 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
   const aboutSection = pageData?.sections?.about_preview;
 
   const kicker = aboutSection?.kicker ?? "About Griffin";
-  const heading = aboutSection?.heading ?? "A Construction Partner Built on Strength & Trust";
+  const heading =
+    aboutSection?.heading ?? "A Construction Partner Built on Strength & Trust";
   const description =
     aboutSection?.description ??
     "Griffin Construction is a modern construction and real estate company committed to delivering high-quality, sustainable, and value-driven projects. We combine industry expertise, advanced technology and a commitment to excellence to build spaces that last.";
@@ -130,7 +131,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
   const handleCtaClick = () => {
     if (ctaLink === "#quote" || ctaLink === "#contact") {
       if (onOpenQuote) onOpenQuote();
-    } else if (ctaLink?.startsWith('/')) {
+    } else if (ctaLink?.startsWith("/")) {
       navigate(ctaLink);
       window.scrollTo(0, 0);
     } else if (ctaLink) {
@@ -141,15 +142,30 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
   };
 
   return (
-    <section ref={sectionRef} id="about" className="bg-[#eaf0f2] text-[#142b45] py-16 sm:py-20 relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="bg-[#eaf0f2] text-[#142b45] py-16 sm:py-20 relative overflow-hidden"
+    >
       {/* Subtle radial ambient reflection */}
       <div
         className="absolute -right-12 top-0 w-96 h-full pointer-events-none opacity-50"
         style={{
-          background: 'radial-gradient(ellipse, rgba(255,255,255,.7), transparent 65%)',
+          background:
+            "radial-gradient(ellipse, rgba(255,255,255,.7), transparent 65%)",
         }}
         aria-hidden="true"
       />
+
+      {/* Golden Skyline Crescent Watermark behind stats */}
+    <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-[380px] sm:w-[480px] lg:w-[540px] pointer-events-none select-none opacity-[0.06] mix-blend-multiply z-0">
+        <img
+          src="/golden-skyline-crescent.png"
+          alt=""
+          className="w-full h-full object-contain object-center"
+          loading="lazy"
+        />
+      </div>
 
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-center">
@@ -160,7 +176,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
               ref={mainPhotoRef}
               className="absolute left-0 top-0 w-[78%] h-full overflow-hidden border-2 border-white shadow-md will-change-transform"
               style={{
-                clipPath: 'polygon(17% 0, 100% 0, 84% 100%, 0 100%)',
+                clipPath: "polygon(17% 0, 100% 0, 84% 100%, 0 100%)",
               }}
             >
               <img
@@ -176,7 +192,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
               ref={insetPhotoRef}
               className="absolute right-0 bottom-0 w-[47%] h-[54%] overflow-hidden border-[5px] border-[#142b45] shadow-xl z-10 will-change-transform"
               style={{
-                clipPath: 'polygon(17% 0, 100% 0, 83% 100%, 0 100%)',
+                clipPath: "polygon(17% 0, 100% 0, 83% 100%, 0 100%)",
               }}
             >
               <img
@@ -200,7 +216,14 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
 
             {/* Headline */}
             <h2 className="font-serif font-bold text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.08] tracking-[-0.03em] text-[#142b45] my-2.5 whitespace-pre-line">
-              {heading}
+              {heading && heading.endsWith("Trust") ? (
+                <>
+                  {heading.slice(0, -"Trust".length)}
+                  <span className="text-[#e08b1b]">Trust</span>
+                </>
+              ) : (
+                heading
+              )}
             </h2>
 
             {/* Paragraph */}
@@ -254,10 +277,19 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
           </div>
 
           {/* Column 3: Stats (.about-stats) - 3 cols */}
-          <div ref={listRef} className="lg:col-span-3 xl:col-span-3 lg:border-l border-[rgba(20,43,69,0.2)] lg:pl-6 space-y-4 sm:space-y-5">
+          <div
+            ref={listRef}
+            className="lg:col-span-3 xl:col-span-3 lg:border-l border-[rgba(20,43,69,0.2)] lg:pl-6 space-y-4 sm:space-y-5"
+          >
             {/* Stat 1 */}
             <div className="flex items-center gap-3">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-7 h-7 text-[#bd7412] shrink-0">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                className="w-7 h-7 text-[#bd7412] shrink-0"
+              >
                 <path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5z" />
                 <path d="m8 12 3 3 5-6" />
               </svg>
@@ -273,7 +305,13 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
 
             {/* Stat 2 */}
             <div className="flex items-center gap-3">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-7 h-7 text-[#bd7412] shrink-0">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                className="w-7 h-7 text-[#bd7412] shrink-0"
+              >
                 <circle cx="9" cy="8" r="4" />
                 <path d="M2 21v-2a7 7 0 0 1 14 0v2M17 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 3 5v1" />
               </svg>
@@ -289,7 +327,13 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
 
             {/* Stat 3 */}
             <div className="flex items-center gap-3">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-7 h-7 text-[#bd7412] shrink-0">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                className="w-7 h-7 text-[#bd7412] shrink-0"
+              >
                 <path d="M3 21V8l9-5 9 5v13M8 21v-8h8v8" />
               </svg>
               <div>
