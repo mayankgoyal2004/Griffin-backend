@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   MapPin,
   Phone,
@@ -16,6 +17,7 @@ import { apiClient } from '../api/client';
 import { usePageSeo } from '../hooks/usePageSeo';
 
 export default function Contact() {
+  const { i18n } = useTranslation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -49,7 +51,7 @@ export default function Contact() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   useEffect(() => {
     let isMounted = true;

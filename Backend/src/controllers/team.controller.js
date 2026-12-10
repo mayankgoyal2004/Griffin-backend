@@ -31,6 +31,9 @@ function parseTeamData(body) {
   }
   if (body.featured !== undefined) data.featured = Boolean(body.featured);
   if (body.published !== undefined) data.published = Boolean(body.published);
+  if (body.translations !== undefined && typeof body.translations === "object") {
+    data.translations = body.translations;
+  }
   return data;
 }
 
@@ -68,7 +71,9 @@ export const getTeamMembers = asyncHandler(async (req, res) => {
     }),
   ]);
 
-  const items = members.map(normalizeTeamMember);
+  const items = members.map((m) =>
+    normalizeTeamMember(m, { lang: req.lang, includeTranslations: req.includeTranslations })
+  );
 
   return res.status(200).json(
     new ApiResponse(
@@ -92,7 +97,13 @@ export const getTeamMemberById = asyncHandler(async (req, res) => {
   const member = await prisma.teamMember.findUnique({ where: { id } });
 
   if (!member) throw new ApiError(404, "Team member not found.");
-  return res.status(200).json(new ApiResponse(200, normalizeTeamMember(member), "Team member fetched."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeTeamMember(member, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Team member fetched."
+    )
+  );
 });
 
 export const createTeamMember = asyncHandler(async (req, res) => {

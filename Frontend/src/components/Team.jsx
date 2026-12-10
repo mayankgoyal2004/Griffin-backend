@@ -1,8 +1,10 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { apiClient } from "../api/client";
+import { buildLocalizedPath } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,6 +37,7 @@ const DEFAULT_TEAM = [
 
 export default function Team({ pageData, onOpenQuote }) {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
   const [teamMembers, setTeamMembers] = useState([]);
   const sectionRef = useRef(null);
   const bannerRef = useRef(null);
@@ -71,7 +74,7 @@ export default function Team({ pageData, onOpenQuote }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -164,18 +167,18 @@ export default function Team({ pageData, onOpenQuote }) {
               ref={introRef}
               className="py-4 sm:py-6 px-5 sm:px-4 lg:py-6 lg:pl-2 lg:pr-6 max-w-sm shrink-0 flex flex-col justify-center text-center sm:text-left items-center sm:items-start"
             >
-              {(pageData?.sections?.team_preview?.kicker ?? "OUR TEAM") ? (
+              {(pageData?.sections?.team_preview?.kicker || t('team.kicker')) ? (
                 <div className="inline-flex items-center gap-2 mb-1.5">
                   <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#142338]">
-                    {pageData?.sections?.team_preview?.kicker ?? "OUR TEAM"}
+                    {pageData?.sections?.team_preview?.kicker || t('team.kicker')}
                   </span>
                   <span className="w-8 h-[2px] bg-[#d97706]" />
                 </div>
               ) : null}
 
-              {(pageData?.sections?.team_preview?.heading ?? "The People Behind Griffin") ? (
+              {(pageData?.sections?.team_preview?.heading || t('team.heading')) ? (
                 <h2 className="font-serif font-bold text-2xl sm:text-[26px] lg:text-[29px] leading-[1.14] text-[#142338] tracking-tight mb-2 whitespace-pre-line">
-                  {pageData?.sections?.team_preview?.heading ?? "The People Behind Griffin"}
+                  {pageData?.sections?.team_preview?.heading || t('team.heading')}
                 </h2>
               ) : null}
 
@@ -190,19 +193,19 @@ export default function Team({ pageData, onOpenQuote }) {
                   onClick={() => {
                     const targetLink = pageData?.sections?.team_preview?.cta_link ?? '/team';
                     if (targetLink?.startsWith('/')) {
-                      navigate(targetLink);
+                      navigate(buildLocalizedPath(targetLink, i18n.language));
                       window.scrollTo(0, 0);
                     } else if (targetLink) {
                       window.location.href = targetLink;
                     } else {
-                      navigate('/team');
+                      navigate(buildLocalizedPath('/team', i18n.language));
                       window.scrollTo(0, 0);
                     }
                   }}
                   type="button"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#142338] bg-[#f0a528] hover:bg-[#e29618] active:scale-95 shadow-sm hover:shadow transition-all cursor-pointer group"
                 >
-                  <span>{pageData?.sections?.team_preview?.cta_text ?? "Meet Our Team"}</span>
+                  <span>{pageData?.sections?.team_preview?.cta_text || t('team.meetTeam')}</span>
                   <span className="transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>

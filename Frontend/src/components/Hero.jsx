@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { HardHat, Layers, Users, ShieldCheck } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,6 +16,7 @@ const DEFAULT_STATS = [
 ];
 
 export default function Hero({ pageData: initialPageData, onOpenQuote }) {
+  const { t } = useTranslation();
   const heroRef = useRef(null);
   const bgImgRef = useRef(null);
   const kickerRef = useRef(null);
@@ -146,12 +148,12 @@ export default function Hero({ pageData: initialPageData, onOpenQuote }) {
     return <ShieldCheck className="w-5 h-5 text-[#f2ae38] stroke-[2.2]" />;
   };
 
-  const kicker = pageData?.sections?.hero?.kicker ?? "BUILDING TOMORROW";
-  const heading = pageData?.sections?.hero?.headline ?? pageData?.heading;
+  const kicker = pageData?.sections?.hero?.kicker || t('hero.kicker');
+  const heading = pageData?.sections?.hero?.headline || pageData?.heading;
   const subtitle =
-    pageData?.sections?.hero?.subtitle ??
-    pageData?.subtitle ??
-    "Construction solutions for residential, commercial and infrastructure projects.";
+    pageData?.sections?.hero?.subtitle ||
+    pageData?.subtitle ||
+    t('hero.subtitle');
   const bgImage = pageData?.heroImage || pageData?.hero_image || "/regal-griffin-hero.png";
 
   return (
@@ -214,9 +216,9 @@ export default function Hero({ pageData: initialPageData, onOpenQuote }) {
               <span className="whitespace-pre-line">{heading}</span>
             ) : (
               <>
-                Your Nest,<br />
+                {t('hero.headlineLine1')}<br />
                 <span className="text-[#d88918] drop-shadow-[0_4px_24px_rgba(216,137,24,0.4)]">
-                  Our Business.
+                  {t('hero.headlineLine2')}
                 </span>
               </>
             )}

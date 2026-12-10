@@ -9,6 +9,7 @@ export const createInquirySchema = z.object({
   projectType: z.string().optional().nullable(),
   project_type: z.string().optional().nullable(),
   message: z.string().min(3, "Message must be at least 3 characters").trim(),
+  language: z.string().optional(),
 });
 
 const STATUS_MAP = {

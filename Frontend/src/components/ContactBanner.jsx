@@ -1,14 +1,17 @@
 import React, { useRef, useEffect } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { companyInfo } from '../data/websiteData';
 import { apiClient } from '../api/client';
+import { buildLocalizedPath } from '../i18n';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactBanner({ pageData }) {
+  const { t, i18n } = useTranslation();
   const bannerRef = useRef(null);
   const navigate = useNavigate();
 
@@ -31,9 +34,9 @@ export default function ContactBanner({ pageData }) {
 
   const bannerData = pageData?.sections?.cta_banner;
 
-  const heading = bannerData?.heading ?? "Let’s Build Your Next Project";
-  const subtitle = bannerData?.subtitle ?? "Get in touch with our team for a consultation and a detailed quote.";
-  const buttonText = bannerData?.button_text ?? "Contact Us →";
+  const heading = bannerData?.heading || t('contactBanner.heading');
+  const subtitle = bannerData?.subtitle || t('contactBanner.subtitle');
+  const buttonText = bannerData?.button_text || `${t('contactBanner.cta')} →`;
   const buttonLink = bannerData?.button_link ?? "/contact";
   const bgImage =
     bannerData?.background_image ||
@@ -44,12 +47,12 @@ export default function ContactBanner({ pageData }) {
 
   const handleContactClick = () => {
     if (buttonLink?.startsWith('/')) {
-      navigate(buttonLink);
+      navigate(buildLocalizedPath(buttonLink, i18n.language));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (buttonLink) {
       window.location.href = buttonLink;
     } else {
-      navigate('/contact');
+      navigate(buildLocalizedPath('/contact', i18n.language));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import Field from "@/components/dashboard/Field";
 import ImageField from "@/components/dashboard/ImageField";
+import LanguageTabs, { getLocalizedField, updateLocalizedForm } from "@/components/dashboard/LanguageTabs";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { logActivity } from "@/lib/activity";
@@ -26,6 +27,7 @@ const BLANK = {
 
 export default function TeamMemberDialog({ open, onOpenChange, memberId, user, onSaved }) {
   const [form, setForm] = useState(BLANK);
+  const [activeLang, setActiveLang] = useState("en");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -48,6 +50,8 @@ export default function TeamMemberDialog({ open, onOpenChange, memberId, user, o
   }, [open, memberId]);
 
   const set = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+  const getLoc = (key, altKey) => getLocalizedField(form, activeLang, key, altKey);
+  const setLoc = (key, value, altKey) => setForm((prev) => updateLocalizedForm(prev, activeLang, key, value, altKey));
 
   const save = async () => {
     if (!form.full_name.trim() || !form.designation.trim()) {
@@ -95,22 +99,23 @@ export default function TeamMemberDialog({ open, onOpenChange, memberId, user, o
           </div>
         ) : (
           <div className="space-y-4">
+            <LanguageTabs activeLang={activeLang} onChange={setActiveLang} translations={form.translations} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Full name" required value={form.full_name} onChange={(v) => set("full_name", v)} />
-              <Field label="Designation" required value={form.designation} onChange={(v) => set("designation", v)} />
-              <Field label="Experience" value={form.experience} onChange={(v) => set("experience", v)} placeholder="14 years" />
+              <Field label="Designation" required={activeLang === "en"} value={getLoc("designation")} onChange={(v) => setLoc("designation", v)} placeholder={form.designation} />
+              <Field label="Experience" value={getLoc("experience")} onChange={(v) => setLoc("experience", v)} placeholder={form.experience || "14 years"} />
               <Field label="Email (optional)" type="email" value={form.email} onChange={(v) => set("email", v)} />
               <Field label="LinkedIn URL" value={form.linkedin_url} onChange={(v) => set("linkedin_url", v)} placeholder="https://linkedin.com/in/username" />
               <Field label="Instagram URL" value={form.instagram_url} onChange={(v) => set("instagram_url", v)} placeholder="https://instagram.com/username" />
             </div>
             <Field
               label="Skills"
-              value={(form.skills || []).join(", ")}
-              onChange={(v) => set("skills", v.split(",").map((s) => s.trim()).filter(Boolean))}
+              value={(Array.isArray(getLoc("skills")) ? getLoc("skills") : []).join(", ")}
+              onChange={(v) => setLoc("skills", v.split(",").map((s) => s.trim()).filter(Boolean))}
               hint="Separate skills with commas."
             />
-            <Field label="Short biography" type="textarea" rows={2} value={form.short_bio} onChange={(v) => set("short_bio", v)} />
-            <Field label="Detailed biography" type="textarea" rows={4} value={form.detailed_bio} onChange={(v) => set("detailed_bio", v)} />
+            <Field label="Short biography" type="textarea" rows={2} value={getLoc("short_bio", "shortBio")} onChange={(v) => setLoc("short_bio", v, "shortBio")} placeholder={activeLang !== "en" ? form.short_bio : undefined} />
+            <Field label="Detailed biography" type="textarea" rows={4} value={getLoc("detailed_bio", "detailedBio")} onChange={(v) => setLoc("detailed_bio", v, "detailedBio")} placeholder={activeLang !== "en" ? form.detailed_bio : undefined} />
             <ImageField label="Profile photo" value={form.photo} folder="Team" onChange={(v) => set("photo", v)} />
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="Display order" type="number" value={form.display_order} onChange={(v) => set("display_order", v)} />

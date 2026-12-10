@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { apiClient } from './api/client';
+import { extractLangFromPath, LANG_STORAGE_KEY } from './i18n';
 
 import ScrollProgress from './components/ScrollProgress';
 import Header from './components/Header';
@@ -32,6 +34,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function HomePage({ handleOpenQuote, setSelectedService, setSelectedProject, showProjects = true }) {
   const [pageData, setPageData] = useState(null);
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     let isMounted = true;
@@ -41,7 +44,7 @@ function HomePage({ handleOpenQuote, setSelectedService, setSelectedProject, sho
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   return (
     <>
@@ -59,6 +62,19 @@ function HomePage({ handleOpenQuote, setSelectedService, setSelectedProject, sho
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
+
+  // Sync URL language prefix (/pl/..., /szl/..., /en/...) with i18next
+  useEffect(() => {
+    const pathLang = extractLangFromPath(location.pathname);
+    if (pathLang && pathLang !== i18n.language) {
+      i18n.changeLanguage(pathLang);
+      document.documentElement.lang = pathLang;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, pathLang);
+      } catch (_) {}
+    }
+  }, [location.pathname, i18n]);
 
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteInitialData, setQuoteInitialData] = useState(null);
@@ -99,7 +115,7 @@ export default function App() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   // Initialize Lenis smooth scroll
   useEffect(() => {
@@ -200,43 +216,47 @@ export default function App() {
       {/* Main Header */}
       <Header onOpenQuote={handleOpenQuote} />
 
-      {/* Main Pages: Home and Dedicated Contact Us Page */}
+      {/* Main Pages: Home and Dedicated Pages (Localized for EN, PL, SZL) */}
       <main className="flex-1">
         <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                handleOpenQuote={handleOpenQuote}
-                setSelectedService={setSelectedService}
-                setSelectedProject={setSelectedProject}
-                showProjects={showProjects}
-              />
-            }
-          />
-          <Route path="/about" element={<AboutPage onOpenQuote={handleOpenQuote} />} />
-          <Route path="/services" element={<ServicesPage onOpenQuote={handleOpenQuote} />} />
-          <Route path="/services/:slug" element={<ServicesPage onOpenQuote={handleOpenQuote} />} />
-          <Route
-            path="/projects"
-            element={
-              settingsLoading ? (
-                <div className="min-h-screen bg-[#071322] flex items-center justify-center">
-                  <div className="w-8 h-8 border-2 border-[#d88918] border-t-transparent rounded-full animate-spin" />
-                </div>
-              ) : showProjects ? (
-                <ProjectsPage onSelectProject={handleConsultForSimilar} onOpenQuote={handleOpenQuote} />
-              ) : (
-                <Navigate to="/" replace />
-              )
-            }
-          />
-          <Route path="/team" element={<TeamPage onOpenQuote={handleOpenQuote} />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-          <Route path="/terms" element={<TermsAndConditions />} />
+          {['', '/en', '/pl', '/szl'].flatMap((prefix) => [
+            <Route
+              key={`${prefix || 'root'}-home`}
+              path={prefix || '/'}
+              element={
+                <HomePage
+                  handleOpenQuote={handleOpenQuote}
+                  setSelectedService={setSelectedService}
+                  setSelectedProject={setSelectedProject}
+                  showProjects={showProjects}
+                />
+              }
+            />,
+            <Route key={`${prefix}-about`} path={`${prefix}/about`} element={<AboutPage onOpenQuote={handleOpenQuote} />} />,
+            <Route key={`${prefix}-services`} path={`${prefix}/services`} element={<ServicesPage onOpenQuote={handleOpenQuote} />} />,
+            <Route key={`${prefix}-services-slug`} path={`${prefix}/services/:slug`} element={<ServicesPage onOpenQuote={handleOpenQuote} />} />,
+            <Route
+              key={`${prefix}-projects`}
+              path={`${prefix}/projects`}
+              element={
+                settingsLoading ? (
+                  <div className="min-h-screen bg-[#071322] flex items-center justify-center">
+                    <div className="w-8 h-8 border-2 border-[#d88918] border-t-transparent rounded-full animate-spin" />
+                  </div>
+                ) : showProjects ? (
+                  <ProjectsPage onSelectProject={handleConsultForSimilar} onOpenQuote={handleOpenQuote} />
+                ) : (
+                  <Navigate to={prefix || '/'} replace />
+                )
+              }
+            />,
+            <Route key={`${prefix}-team`} path={`${prefix}/team`} element={<TeamPage onOpenQuote={handleOpenQuote} />} />,
+            <Route key={`${prefix}-contact`} path={`${prefix}/contact`} element={<Contact />} />,
+            <Route key={`${prefix}-blog`} path={`${prefix}/blog`} element={<Blog />} />,
+            <Route key={`${prefix}-privacy`} path={`${prefix}/privacy-policy`} element={<PrivacyPolicy />} />,
+            <Route key={`${prefix}-terms-cond`} path={`${prefix}/terms-and-conditions`} element={<TermsAndConditions />} />,
+            <Route key={`${prefix}-terms`} path={`${prefix}/terms`} element={<TermsAndConditions />} />,
+          ])}
           <Route
             path="*"
             element={

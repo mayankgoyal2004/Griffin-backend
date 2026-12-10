@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Strona główna",
+    "about": "O nas",
+    "services": "Usługi",
+    "projects": "Projekty",
+    "team": "Zespół",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "getQuote": "Wycena",
+    "menu": "Menu",
+    "close": "Zamknij"
+  },
+  "common": {
+    "learnMore": "Dowiedz się więcej",
+    "readMore": "Czytaj dalej",
+    "viewAll": "Zobacz wszystko",
+    "backToHome": "Wróć na stronę główną",
+    "loading": "Ładowanie...",
+    "sendMessage": "Wyślij wiadomość",
+    "sending": "Wysyłanie...",
+    "submit": "Wyślij",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "all": "Wszystkie",
+    "search": "Szukaj",
+    "callUs": "Zadzwoń",
+    "emailUs": "Napisz e-mail",
+    "visitUs": "Odwiedź nas",
+    "workingHours": "Godziny pracy",
+    "getDirections": "Wyznacz trasę",
+    "openInMaps": "Otwórz w Mapach",
+    "ourLocation": "Nasza lokalizacja",
+    "findUsHere": "Znajdź nas tutaj",
+    "findUsDesc": "Odwiedź nasze biuro lub skontaktuj się z nami online. Zawsze chętnie pomożemy."
+  },
+  "hero": {
+    "kicker": "BUDUJEMY PRZYSZŁOŚĆ",
+    "headlineLine1": "Twój Dom,",
+    "headlineLine2": "Nasza Pasja.",
+    "subtitle": "Kompleksowe rozwiązania budowlane dla inwestycji mieszkaniowych, komercyjnych i infrastrukturalnych.",
+    "ctaPrimary": "Poznaj usługi",
+    "ctaSecondary": "Poproś o wycenę"
+  },
+  "services": {
+    "kicker": "CO ROBIMY",
+    "heading": "Poznaj Nasze Usługi",
+    "subtitle": "Łączymy miejsca, ludzi i możliwości dzięki niezawodnym i nowoczesnym rozwiązaniom budowlanym.",
+    "learnMore": "Dowiedz się więcej",
+    "allServices": "Wszystkie usługi",
+    "overview": "Przegląd",
+    "whatWeOffer": "Co oferujemy",
+    "ourProcess": "Nasz proces",
+    "whyChoose": "Dlaczego Griffin",
+    "faqs": "Najczęściej zadawane pytania"
+  },
+  "about": {
+    "kicker": "O firmie Griffin",
+    "heading": "Partner Budowlany Oparty na Sile i Zaufaniu",
+    "learnMore": "Dowiedz się więcej"
+  },
+  "projects": {
+    "kicker": "Nasze realizacje",
+    "heading": "Wybrane Projekty",
+    "allCategories": "Wszystkie",
+    "viewProject": "Zobacz projekt",
+    "statusOngoing": "W trakcie",
+    "statusCompleted": "Zakończony",
+    "statusPlanning": "W planowaniu",
+    "noProjects": "Brak projektów w tej kategorii."
+  },
+  "team": {
+    "kicker": "NASZ ZESPÓŁ",
+    "heading": "Ludzie Tworzący Griffin",
+    "meetTeam": "Poznaj nasz zespół"
+  },
+  "advantage": {
+    "kicker": "Dlaczego my",
+    "heading": "Przewaga Griffin"
+  },
+  "contactBanner": {
+    "heading": "Zbudujmy Twój Kolejny Projekt",
+    "subtitle": "Skontaktuj się z naszym zespołem, aby uzyskać konsultację i szczegółową wycenę.",
+    "cta": "Skontaktuj się"
+  },
+  "contact": {
+    "kicker": "KONTAKT",
+    "heading": "Skontaktuj się z nami",
+    "subtitle": "Masz pomysł na projekt? Skontaktuj się z naszym zespołem w sprawie konsultacji lub wyceny.",
+    "formTitle": "Wyślij nam wiadomość",
+    "nameLabel": "Imię i nazwisko",
+    "namePlaceholder": "Wpisz imię i nazwisko",
+    "emailLabel": "Adres e-mail",
+    "emailPlaceholder": "twoj@email.pl",
+    "phoneLabel": "Numer telefonu",
+    "phonePlaceholder": "+48 123 456 789",
+    "projectTypeLabel": "Rodzaj projektu",
+    "subjectLabel": "Temat",
+    "subjectPlaceholder": "W czym możemy pomóc?",
+    "messageLabel": "Szczegóły projektu / Wiadomość",
+    "messagePlaceholder": "Opowiedz nam o zakresie projektu, lokalizacji i harmonogramie...",
+    "submitBtn": "Wyślij zapytanie",
+    "successTitle": "Wiadomość wysłana!",
+    "successMessage": "Dziękujemy za kontakt. Nasz zespół przeanalizuje Twoje zapytanie i wkrótce odpowie.",
+    "errorRequired": "Proszę wypełnić wszystkie wymagane pola.",
+    "errorInvalidEmail": "Proszę podać prawidłowy adres e-mail."
+  },
+  "quoteModal": {
+    "title": "Poproś o wycenę projektu",
+    "subtitle": "Podaj szczegóły projektu, a nasz zespół inżynierów przygotuje indywidualny kosztorys.",
+    "submit": "Wyślij zapytanie o wycenę",
+    "successTitle": "Zapytanie o wycenę otrzymane!",
+    "successMessage": "Dziękujemy! Nasz zespół skontaktuje się z Tobą w ciągu 24 godzin.",
+    "projectTypes": {
+      "residential": "Mieszkaniowy",
+      "commercial": "Komercyjny",
+      "industrial": "Przemysłowy",
+      "infrastructure": "Infrastrukturalny",
+      "other": "Inny"
+    }
+  },
+  "blog": {
+    "kicker": "WIEDZA I AKTUALNOŚCI",
+    "heading": "Aktualności Budowlane",
+    "subtitle": "Artykuły eksperckie, aktualizacje projektów i spojrzenie inżynierskie.",
+    "readArticle": "Czytaj artykuł",
+    "minRead": "min czytania",
+    "allPosts": "Wszystkie",
+    "featured": "Wyróżnione",
+    "noPosts": "Nie znaleziono artykułów."
+  },
+  "legal": {
+    "lastUpdated": "OSTATNIA AKTUALIZACJA",
+    "quickLinks": "SZYBKIE LINKI",
+    "privacyTrustTitle": "Twoje Zaufanie, Nasz Priorytet",
+    "privacyTrustDesc": "Szanujemy Twoją prywatność i dbamy o pełne bezpieczeństwo Twoich danych.",
+    "termsTitle": "Jasne i Uczciwe Zasady",
+    "termsDesc": "Niniejsze warunki zapewniają przejrzystą i rzetelną współpracę z naszymi klientami."
+  },
+  "footer": {
+    "quickLinks": "Szybkie linki",
+    "ourServices": "Nasze usługi",
+    "contactUs": "Kontakt",
+    "newsletterTitle": "Newsletter",
+    "newsletterDesc": "Zapisz się, aby otrzymywać aktualności o projektach i porady budowlane.",
+    "newsletterPlaceholder": "Wpisz adres e-mail",
+    "subscribe": "Subskrybuj",
+    "subscribed": "Zapisano!",
+    "privacyPolicy": "Polityka prywatności",
+    "termsConditions": "Regulamin",
+    "copyright": "© {{year}} Griffin Construction. Wszelkie prawa zastrzeżone."
+  }
+}

@@ -41,6 +41,9 @@ function parseProjectData(body) {
   }
   if (body.featured !== undefined) data.featured = Boolean(body.featured);
   if (body.published !== undefined) data.published = Boolean(body.published);
+  if (body.translations !== undefined && typeof body.translations === "object") {
+    data.translations = body.translations;
+  }
   return data;
 }
 
@@ -91,7 +94,9 @@ export const getProjects = asyncHandler(async (req, res) => {
     new ApiResponse(
       200,
       {
-        items: projects.map(normalizeProject),
+        items: projects.map((p) =>
+          normalizeProject(p, { lang: req.lang, includeTranslations: req.includeTranslations })
+        ),
         pagination: {
           total,
           page: parseInt(page, 10),
@@ -114,7 +119,13 @@ export const getProjectBySlug = asyncHandler(async (req, res) => {
     throw new ApiError(404, `Project with slug '${slug}' not found.`);
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeProject(project), "Project fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeProject(project, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Project fetched successfully."
+    )
+  );
 });
 
 export const getProjectById = asyncHandler(async (req, res) => {
@@ -127,7 +138,13 @@ export const getProjectById = asyncHandler(async (req, res) => {
     throw new ApiError(404, `Project not found.`);
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeProject(project), "Project fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeProject(project, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Project fetched successfully."
+    )
+  );
 });
 
 export const createProject = asyncHandler(async (req, res) => {

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { apiClient } from '../api/client';
 import { usePageSeo } from '../hooks/usePageSeo';
 import {
@@ -124,6 +125,7 @@ function getValueIcon(iconName = "", title = "") {
 
 export default function AboutPage({ onOpenQuote }) {
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const [pageData, setPageData] = useState(null);
 
   usePageSeo(pageData, 'About Us', pageData?.subtitle);
@@ -136,7 +138,7 @@ export default function AboutPage({ onOpenQuote }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   const handleContactClick = (link = "/contact") => {
     if (link.startsWith("http")) {

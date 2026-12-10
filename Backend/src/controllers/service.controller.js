@@ -34,6 +34,9 @@ function parseServiceData(body) {
   }
   if (body.featured !== undefined) data.featured = Boolean(body.featured);
   if (body.published !== undefined) data.published = Boolean(body.published);
+  if (body.translations !== undefined && typeof body.translations === "object") {
+    data.translations = body.translations;
+  }
   return data;
 }
 
@@ -73,7 +76,9 @@ export const getServices = asyncHandler(async (req, res) => {
     }),
   ]);
 
-  const items = services.map(normalizeService);
+  const items = services.map((s) =>
+    normalizeService(s, { lang: req.lang, includeTranslations: req.includeTranslations })
+  );
 
   return res.status(200).json(
     new ApiResponse(
@@ -100,7 +105,13 @@ export const getServiceBySlug = asyncHandler(async (req, res) => {
     throw new ApiError(404, `Service '${slug}' not found.`);
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeService(service), "Service fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeService(service, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Service fetched successfully."
+    )
+  );
 });
 
 export const getServiceById = asyncHandler(async (req, res) => {
@@ -113,7 +124,13 @@ export const getServiceById = asyncHandler(async (req, res) => {
     throw new ApiError(404, `Service not found.`);
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeService(service), "Service fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeService(service, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Service fetched successfully."
+    )
+  );
 });
 
 export const createService = asyncHandler(async (req, res) => {

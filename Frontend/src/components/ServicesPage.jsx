@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { apiClient } from "../api/client";
 import { usePageSeo } from "../hooks/usePageSeo";
 import {
@@ -840,6 +841,7 @@ export const SERVICE_TABS = [
 export default function ServicesPage({ onOpenQuote }) {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const [dbServices, setDbServices] = useState([]);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
@@ -873,7 +875,7 @@ export default function ServicesPage({ onOpenQuote }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   useEffect(() => {
     window.scrollTo(0, 0);

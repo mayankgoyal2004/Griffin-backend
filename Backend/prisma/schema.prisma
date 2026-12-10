@@ -64,6 +64,7 @@ model Project {
   displayOrder     Int           @default(0)
   featured         Boolean       @default(false)
   published        Boolean       @default(true)
+  translations     Json?         @default("{}")
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
 
@@ -89,6 +90,7 @@ model Service {
   displayOrder     Int      @default(0)
   featured         Boolean  @default(false)
   published        Boolean  @default(true)
+  translations     Json?    @default("{}")
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -113,6 +115,7 @@ model BlogPost {
   published       Boolean   @default(true)
   publicationDate DateTime? @default(now())
   views           Int       @default(0)
+  translations    Json?     @default("{}")
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
@@ -133,6 +136,7 @@ model ContactInquiry {
   status      InquiryStatus @default(NEW)
   assignedTo  String?
   notes       String?       @db.Text
+  language    String?       @default("en")
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
@@ -156,6 +160,7 @@ model TeamMember {
   displayOrder Int      @default(0)
   featured     Boolean  @default(false)
   published    Boolean  @default(true)
+  translations Json?    @default("{}")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -186,6 +191,7 @@ model WebsitePage {
   advantages         Json?    @default("[]")
   lastRevised        String?
   published          Boolean  @default(true)
+  translations       Json?    @default("{}")
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -223,6 +229,7 @@ model SiteSettings {
   privacyLink        String?  @default("/privacy-policy")
   termsLink          String?  @default("/terms-and-conditions")
   showProjects       Boolean  @default(true)
+  translations       Json?    @default("{}")
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 

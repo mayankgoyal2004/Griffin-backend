@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import Field from "@/components/dashboard/Field";
 import ImageField from "@/components/dashboard/ImageField";
 import PageHeader from "@/components/dashboard/PageHeader";
+import LanguageTabs, { getLocalizedField, updateLocalizedForm } from "@/components/dashboard/LanguageTabs";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -23,7 +24,11 @@ function SettingsPage() {
   const { user } = Route.useRouteContext();
   const isAdmin = user?.role === "admin";
   const [form, setForm] = useState(null);
+  const [activeLang, setActiveLang] = useState("en");
   const [saving, setSaving] = useState(false);
+
+  const getLoc = (key, altKey) => getLocalizedField(form, activeLang, key, altKey);
+  const setLoc = (key, value, altKey) => setForm((prev) => updateLocalizedForm(prev, activeLang, key, value, altKey));
 
   useEffect(() => {
     base44.entities.SiteSettings.list()
@@ -158,6 +163,7 @@ function SettingsPage() {
       )}
 
       <Tabs defaultValue="general" className="space-y-4">
+        <LanguageTabs activeLang={activeLang} onChange={setActiveLang} translations={form.translations} />
         <TabsList className="bg-white">
           <TabsTrigger value="general">General</TabsTrigger>
           <TabsTrigger value="contact">Contact</TabsTrigger>
@@ -185,10 +191,10 @@ function SettingsPage() {
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Company name" value={form.company_name ?? ""} onChange={(v) => set("company_name", v)} placeholder="Griffin Construction" />
-              <Field label="Website URL" value={form.website_url ?? ""} onChange={(v) => set("website_url", v)} placeholder="https://griffinconstruction.in" />
+              <Field label="Company name" value={getLoc("company_name", "companyName")} onChange={(v) => setLoc("company_name", v, "companyName")} placeholder={form.company_name || "Griffin Construction"} />
+              <Field label="Website URL" value={form.website_url ?? ""} onChange={(v) => set("website_url", v)} disabled={activeLang !== "en"} placeholder="https://griffinconstruction.in" />
             </div>
-            <Field label="Company description" type="textarea" rows={3} value={form.company_description ?? ""} onChange={(v) => set("company_description", v)} placeholder="Griffin Construction designs, builds and delivers residential..." />
+            <Field label="Company description" type="textarea" rows={3} value={getLoc("company_description", "companyDescription")} onChange={(v) => setLoc("company_description", v, "companyDescription")} placeholder={activeLang !== "en" ? form.company_description : "Griffin Construction designs, builds and delivers residential..."} />
             <ImageField label="Company logo" value={form.logo ?? ""} folder="Logo" onChange={(v) => set("logo", v)} />
             <ImageField label="Footer logo" value={form.footer_logo ?? ""} folder="Logo" onChange={(v) => set("footer_logo", v)} />
             <ImageField label="Favicon" value={form.favicon ?? ""} folder="Logo" onChange={(v) => set("favicon", v)} />
@@ -201,16 +207,17 @@ function SettingsPage() {
               <Field label="Phone number" value={form.phone ?? ""} onChange={(v) => set("phone", v)} placeholder="+91 123 456 7890" />
               <Field label="Email address" type="email" value={form.email ?? ""} onChange={(v) => set("email", v)} placeholder="contact@griffinconstruction.in" />
             </div>
-            <Field label="Office address" type="textarea" rows={2} value={form.address ?? ""} onChange={(v) => set("address", v)} placeholder="Mohali, Punjab, India" />
+            <Field label="Office address" type="textarea" rows={2} value={getLoc("address")} onChange={(v) => setLoc("address", v)} placeholder={activeLang !== "en" ? form.address : "Mohali, Punjab, India"} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 label="Google Maps link"
                 value={form.maps_link ?? ""}
                 onChange={(v) => set("maps_link", v)}
+                disabled={activeLang !== "en"}
                 placeholder="https://maps.app.goo.gl/..."
                 hint="Share link (e.g. https://maps.app.goo.gl/...)"
               />
-              <Field label="Working hours" value={form.working_hours ?? ""} onChange={(v) => set("working_hours", v)} placeholder="Mon - Sat: 9:00 AM - 7:00 PM" />
+              <Field label="Working hours" value={getLoc("working_hours", "workingHours")} onChange={(v) => setLoc("working_hours", v, "workingHours")} placeholder={activeLang !== "en" ? form.working_hours : "Mon - Sat: 9:00 AM - 7:00 PM"} />
             </div>
             <Field
               label="Map Embed URL or Iframe (Optional)"
@@ -235,19 +242,19 @@ function SettingsPage() {
         <TabsContent value="header" className="mt-0">
           <div className="gc-card space-y-4 p-5">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Header CTA text" value={form.header_cta_text ?? ""} onChange={(v) => set("header_cta_text", v)} placeholder="Get a Quote" />
-              <Field label="Header CTA link" value={form.header_cta_link ?? ""} onChange={(v) => set("header_cta_link", v)} placeholder="/contact" />
+              <Field label="Header CTA text" value={getLoc("header_cta_text", "headerCtaText")} onChange={(v) => setLoc("header_cta_text", v, "headerCtaText")} placeholder={activeLang !== "en" ? form.header_cta_text : "Get a Quote"} />
+              <Field label="Header CTA link" value={form.header_cta_link ?? ""} onChange={(v) => set("header_cta_link", v)} disabled={activeLang !== "en"} placeholder="/contact" />
             </div>
           </div>
         </TabsContent>
 
         <TabsContent value="footer" className="mt-0">
           <div className="gc-card space-y-4 p-5">
-            <Field label="Footer description" type="textarea" rows={3} value={form.footer_description ?? ""} onChange={(v) => set("footer_description", v)} placeholder="A trusted construction and real estate company..." />
+            <Field label="Footer description" type="textarea" rows={3} value={getLoc("footer_description", "footerDescription")} onChange={(v) => setLoc("footer_description", v, "footerDescription")} placeholder={activeLang !== "en" ? form.footer_description : "A trusted construction and real estate company..."} />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Copyright text" value={form.copyright_text ?? ""} onChange={(v) => set("copyright_text", v)} placeholder="© {year} Griffin Construction. All rights reserved." hint="Use {year} for the current year." />
-              <Field label="Privacy policy link" value={form.privacy_link ?? ""} onChange={(v) => set("privacy_link", v)} placeholder="/privacy-policy" />
-              <Field label="Terms link" value={form.terms_link ?? ""} onChange={(v) => set("terms_link", v)} placeholder="/terms-and-conditions" />
+              <Field label="Copyright text" value={getLoc("copyright_text", "copyrightText")} onChange={(v) => setLoc("copyright_text", v, "copyrightText")} placeholder={activeLang !== "en" ? form.copyright_text : "© {year} Griffin Construction. All rights reserved."} hint="Use {year} for the current year." />
+              <Field label="Privacy policy link" value={form.privacy_link ?? ""} onChange={(v) => set("privacy_link", v)} disabled={activeLang !== "en"} placeholder="/privacy-policy" />
+              <Field label="Terms link" value={form.terms_link ?? ""} onChange={(v) => set("terms_link", v)} disabled={activeLang !== "en"} placeholder="/terms-and-conditions" />
             </div>
           </div>
         </TabsContent>

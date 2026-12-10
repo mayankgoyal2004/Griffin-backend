@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -15,11 +16,13 @@ import {
 } from "lucide-react";
 import { servicesData } from "../data/websiteData";
 import { apiClient } from "../api/client";
+import { buildLocalizedPath } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Services({ pageData, onSelectService }) {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
   const [servicesList, setServicesList] = useState(servicesData);
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -114,7 +117,7 @@ export default function Services({ pageData, onSelectService }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   const checkScroll = useCallback(() => {
     if (!scrollContainerRef.current) return;
@@ -151,7 +154,7 @@ export default function Services({ pageData, onSelectService }) {
 
   const handleServiceClick = (item) => {
     const targetSlug = item.slug || item.id;
-    navigate(`/services/${targetSlug}`);
+    navigate(buildLocalizedPath(`/services/${targetSlug}`, i18n.language));
     window.scrollTo(0, 0);
   };
 
@@ -309,7 +312,7 @@ export default function Services({ pageData, onSelectService }) {
           }}
           className={`w-full py-2.5 px-4 rounded-lg font-semibold text-xs tracking-wide text-white flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer ${item.btnBg}`}
         >
-          <span>Learn More</span>
+          <span>{t("services.learnMore")}</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
         </button>
       </div>
@@ -344,29 +347,25 @@ export default function Services({ pageData, onSelectService }) {
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 relative z-10">
         {/* Section Heading */}
         <div ref={headerRef} className="text-center mb-12 sm:mb-16">
-          {(pageData?.sections?.services_preview?.kicker ?? "WHAT WE DO") ? (
+          {(pageData?.sections?.services_preview?.kicker || t("services.kicker")) ? (
             <div className="inline-flex items-center justify-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#c57e1b] mb-2.5">
               <span className="w-7 h-[1px] bg-[#c57e1b]" />
               <span>
-                {pageData?.sections?.services_preview?.kicker ?? "WHAT WE DO"}
+                {pageData?.sections?.services_preview?.kicker || t("services.kicker")}
               </span>
               <span className="w-7 h-[1px] bg-[#c57e1b]" />
             </div>
           ) : null}
 
-          {(pageData?.sections?.services_preview?.heading ??
-          "Explore Our Services") ? (
+          {(pageData?.sections?.services_preview?.heading || t("services.heading")) ? (
             <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[46px] leading-tight tracking-tight text-[#0b1a2d] mb-3 whitespace-pre-line">
-              {pageData?.sections?.services_preview?.heading ??
-                "Explore Our Services"}
+              {pageData?.sections?.services_preview?.heading || t("services.heading")}
             </h2>
           ) : null}
 
-          {(pageData?.sections?.services_preview?.subtitle ??
-          "We connect places, people and opportunities through reliable and modern construction solutions.") ? (
+          {(pageData?.sections?.services_preview?.subtitle || t("services.subtitle")) ? (
             <p className="text-xs sm:text-sm text-[#64748b] leading-relaxed max-w-2xl mx-auto whitespace-pre-line">
-              {pageData?.sections?.services_preview?.subtitle ??
-                "We connect places, people and opportunities through reliable and modern construction solutions."}
+              {pageData?.sections?.services_preview?.subtitle || t("services.subtitle")}
             </p>
           ) : null}
         </div>

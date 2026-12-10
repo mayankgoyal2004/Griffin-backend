@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -28,6 +29,7 @@ const DEFAULT_ITEMS = [
 ];
 
 export default function Advantage({ pageData }) {
+  const { t } = useTranslation();
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -118,9 +120,9 @@ export default function Advantage({ pageData }) {
   };
 
   const kicker =
-    pageData?.sections?.advantage_section?.kicker ?? "Why choose us";
+    pageData?.sections?.advantage_section?.kicker || t("advantage.kicker");
   const heading =
-    pageData?.sections?.advantage_section?.heading ?? "The Griffin Advantage";
+    pageData?.sections?.advantage_section?.heading || t("advantage.heading");
 
   return (
     <section ref={sectionRef} id="advantage" className="py-8 sm:py-10 bg-[#fffdfa] border-t border-[#ece7de] relative overflow-hidden">

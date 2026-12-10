@@ -121,6 +121,9 @@ function parseSettingsData(body) {
   } else if (body.showProjects !== undefined) {
     data.showProjects = Boolean(body.showProjects);
   }
+  if (body.translations !== undefined && typeof body.translations === "object") {
+    data.translations = body.translations;
+  }
   return data;
 }
 
@@ -135,7 +138,13 @@ export const getSiteSettings = asyncHandler(async (req, res) => {
     });
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeSiteSettings(settings), "Site settings fetched."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeSiteSettings(settings, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Site settings fetched."
+    )
+  );
 });
 
 export const updateSiteSettings = asyncHandler(async (req, res) => {

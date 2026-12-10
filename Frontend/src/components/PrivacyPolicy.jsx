@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   User,
   Settings,
@@ -139,6 +140,7 @@ function formatUpdatedDate(val) {
 
 export default function PrivacyPolicy() {
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const [pageData, setPageData] = useState(null);
 
   usePageSeo(pageData, "Privacy Policy", pageData?.subtitle);
@@ -153,7 +155,7 @@ export default function PrivacyPolicy() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   const handleLink = (path, hash) => {
     if (path === location.pathname && !hash) {

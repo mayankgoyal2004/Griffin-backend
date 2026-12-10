@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Przōdek",
+    "about": "Ô nŏs",
+    "services": "Usługi",
+    "projects": "Projekty",
+    "team": "Kamraty",
+    "blog": "Blog",
+    "contact": "Kōntakt",
+    "getQuote": "Wycena",
+    "menu": "Meni",
+    "close": "Zawrzij"
+  },
+  "common": {
+    "learnMore": "Dowiedz sie wiyncyj",
+    "readMore": "Czytej dalij",
+    "viewAll": "Ôbejrzyj wszyjsko",
+    "backToHome": "Wrōć na przōdek",
+    "loading": "Ładowanie...",
+    "sendMessage": "Poślij wiadōmość",
+    "sending": "Posyłanie...",
+    "submit": "Poślij",
+    "cancel": "Ôdwołej",
+    "close": "Zawrzij",
+    "all": "Wszyjske",
+    "search": "Szukej",
+    "callUs": "Zadzwoń do nŏs",
+    "emailUs": "Napisz e-mail",
+    "visitUs": "Nawiedź nŏs",
+    "workingHours": "Godziny roboty",
+    "getDirections": "Pokoż drōga",
+    "openInMaps": "Ôdewrzij w Mapach",
+    "ourLocation": "Nasz plac",
+    "findUsHere": "Znejdź nŏs sam",
+    "findUsDesc": "Nawiedź nasze biōro abo napisz do nŏs online. Dycki rŏdzi pōmōżymy."
+  },
+  "hero": {
+    "kicker": "BUDUJYMY PRZISZŁOŚĆ",
+    "headlineLine1": "Twōj Dōm,",
+    "headlineLine2": "Naszo Robota.",
+    "subtitle": "Solidne rozwiōnzania budowlane do budōw miyszkaniowych, kōmercyjnych i infrastruktury.",
+    "ctaPrimary": "Poznej usługi",
+    "ctaSecondary": "Poproś ô wycena"
+  },
+  "services": {
+    "kicker": "CO ROBIYMY",
+    "heading": "Poznej Nasze Usługi",
+    "subtitle": "Łōnczymy place, ludzi i szanse bez pewne a nowoczesne rozwiōnzania budowlane.",
+    "learnMore": "Dowiedz sie wiyncyj",
+    "allServices": "Wszyjske usługi",
+    "overview": "Przeglōnd",
+    "whatWeOffer": "Co ôferujymy",
+    "ourProcess": "Nasz proces",
+    "whyChoose": "Czamu Griffin",
+    "faqs": "Czynsto zadŏwane pytania"
+  },
+  "about": {
+    "kicker": "Ô firmie Griffin",
+    "heading": "Budowlany Partner Ôparty na Sile i Zaufaniu",
+    "learnMore": "Dowiedz sie wiyncyj"
+  },
+  "projects": {
+    "kicker": "Nasze roboty",
+    "heading": "Wybrane Projekty",
+    "allCategories": "Wszyjske",
+    "viewProject": "Ôbejrzyj projekt",
+    "statusOngoing": "W trakcie",
+    "statusCompleted": "Skōńczōny",
+    "statusPlanning": "W planowaniu",
+    "noProjects": "Brak projektōw w tyj kategoryji."
+  },
+  "team": {
+    "kicker": "NASZ ZESPŌŁ",
+    "heading": "Ludzie za Griffinym",
+    "meetTeam": "Poznej nasz zespōł"
+  },
+  "advantage": {
+    "kicker": "Czamu my",
+    "heading": "Przewaga Griffin"
+  },
+  "contactBanner": {
+    "heading": "Zbudujmy Twōj Kolejny Projekt",
+    "subtitle": "Zgłoś sie do naszego zespołu po kōnsultacyjo i dokładno wycena.",
+    "cta": "Kōntakt z nami"
+  },
+  "contact": {
+    "kicker": "KŌNTAKT",
+    "heading": "Napisz do nŏs",
+    "subtitle": "Mŏsz pōmysł na budowa? Zgłoś sie do naszego zespołu po porada abo wycena.",
+    "formTitle": "Poślij nōm wiadōmość",
+    "nameLabel": "Miano i nazwisko",
+    "namePlaceholder": "Wpisz swoje miano i nazwisko",
+    "emailLabel": "Adres e-mail",
+    "emailPlaceholder": "twoj@email.pl",
+    "phoneLabel": "Numer telefōnu",
+    "phonePlaceholder": "+48 123 456 789",
+    "projectTypeLabel": "Zorta projektu",
+    "subjectLabel": "Tymat",
+    "subjectPlaceholder": "W czym mōżymy pōmōc?",
+    "messageLabel": "Szczegōły projektu / Wiadōmość",
+    "messagePlaceholder": "Ôpowiedz nōm ô zakresie roboty, placu i czasie realizacyje...",
+    "submitBtn": "Poślij zapytanie",
+    "successTitle": "Wiadōmość posłano!",
+    "successMessage": "Dziynkujymy za kōntakt. Nasz zespōł ôbejrzy Twoje zapytanie i zarŏz ôdpedzie.",
+    "errorRequired": "Proszymy wypełnić wszyjske wymŏgane pola.",
+    "errorInvalidEmail": "Proszymy podać prawidłowy adres e-mail."
+  },
+  "quoteModal": {
+    "title": "Poproś ô wycena projektu",
+    "subtitle": "Podej szczegōły projektu, a nasz zespōł inżynierōw przygotuje indywidualno wycena.",
+    "submit": "Poślij prośba ô wycena",
+    "successTitle": "Prośba ô wycena przijynto!",
+    "successMessage": "Dziynkujymy! Nasz zespōł zgłosi sie do Ciebie w cōngu 24 godzin.",
+    "projectTypes": {
+      "residential": "Miyszkaniowy",
+      "commercial": "Kōmercyjny",
+      "industrial": "Przemysłowy",
+      "infrastructure": "Infrastrukturalny",
+      "other": "Inny"
+    }
+  },
+  "blog": {
+    "kicker": "WIEDZA I NOWINY",
+    "heading": "Budowlane Nowiny",
+    "subtitle": "Ekspercke artykuły, wieści z budōw i spojrzynie inżynierōw.",
+    "readArticle": "Czytej artykuł",
+    "minRead": "min czytania",
+    "allPosts": "Wszyjske",
+    "featured": "Wyrōżniōne",
+    "noPosts": "Niy znejdziono żŏdnych artykułōw."
+  },
+  "legal": {
+    "lastUpdated": "ÔSTATNIO AKTUALIZACYJO",
+    "quickLinks": "PRYNDKE LINKI",
+    "privacyTrustTitle": "Twoje Zaufanie, Nasz Priorytet",
+    "privacyTrustDesc": "Szynujymy Twoja prywatność i dbōmy ô pełne bezpieczyństwo Twoich danych.",
+    "termsTitle": "Jasne i Rzetelne Zasady",
+    "termsDesc": "Te warunki dajōm przejrzisto i uczciwo wspōłpraca z naszymi klijyntami."
+  },
+  "footer": {
+    "quickLinks": "Pryndke linki",
+    "ourServices": "Nasze usługi",
+    "contactUs": "Kōntakt",
+    "newsletterTitle": "Newsletter",
+    "newsletterDesc": "Zapisz sie, coby dostŏwać wieści ô projektach i porady budowlane.",
+    "newsletterPlaceholder": "Wpisz adres e-mail",
+    "subscribe": "Zapisz sie",
+    "subscribed": "Zapisano!",
+    "privacyPolicy": "Polityka prywatności",
+    "termsConditions": "Regulamin",
+    "copyright": "© {{year}} Griffin Construction. Wszyjske prawa zastrzeżōne."
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Phone,
   Menu,
@@ -20,6 +21,12 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/websiteData';
 import { apiClient } from '../api/client';
+import {
+  LANGUAGE_META,
+  LANG_STORAGE_KEY,
+  buildLocalizedPath,
+  stripLangPrefix,
+} from '../i18n';
 
 export const SERVICES_DROPDOWN_ITEMS = [
   {
@@ -51,14 +58,18 @@ export const SERVICES_DROPDOWN_ITEMS = [
 export default function Header() {
   const location = useLocation();
   const navigate = useNavigate();
-  const isContactPage = location.pathname === '/contact';
-  const isBlogPage = location.pathname === '/blog';
-  const isAboutPage = location.pathname === '/about';
-  const isTeamPage = location.pathname === '/team';
-  const isProjectsPage = location.pathname === '/projects';
-  const isServicesPage = location.pathname.startsWith('/services');
-  const isPrivacyPage = location.pathname === '/privacy-policy';
-  const isTermsPage = location.pathname === '/terms-and-conditions' || location.pathname === '/terms';
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || 'en';
+  const cleanPath = stripLangPrefix(location.pathname);
+
+  const isContactPage = cleanPath === '/contact';
+  const isBlogPage = cleanPath === '/blog';
+  const isAboutPage = cleanPath === '/about';
+  const isTeamPage = cleanPath === '/team';
+  const isProjectsPage = cleanPath === '/projects';
+  const isServicesPage = cleanPath.startsWith('/services');
+  const isPrivacyPage = cleanPath === '/privacy-policy';
+  const isTermsPage = cleanPath === '/terms-and-conditions' || cleanPath === '/terms';
   const isDedicatedPage =
     isContactPage ||
     isBlogPage ||
@@ -136,7 +147,7 @@ export default function Header() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [currentLang]);
 
   const dropdownTimerRef = useRef(null);
 
@@ -229,14 +240,26 @@ export default function Header() {
     location.hash,
   ]);
 
+  const handleLanguageChange = (newLang) => {
+    if (!newLang || newLang === currentLang) return;
+    i18n.changeLanguage(newLang);
+    document.documentElement.lang = newLang;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, newLang);
+    } catch (_) {}
+    const targetPath = buildLocalizedPath(cleanPath, newLang);
+    navigate(targetPath + (location.hash || ''));
+    setMobileMenuOpen(false);
+  };
+
   const navLinks = [
-    { label: 'Home', href: '#home', id: 'home', icon: Home },
-    { label: 'About', href: '/about', id: 'about', icon: Info },
-    { label: 'Services', href: '/services', id: 'services', icon: Layers, hasDropdown: true },
-    ...(showProjects ? [{ label: 'Projects', href: '/projects', id: 'projects', icon: Building2 }] : []),
-    { label: 'Team', href: '/team', id: 'team', icon: Users },
-    { label: 'Blog', href: '/blog', id: 'blog', icon: FileEdit },
-    { label: 'Contact', href: '/contact', id: 'contact', icon: Mail },
+    { label: t('nav.home'), href: '#home', id: 'home', icon: Home },
+    { label: t('nav.about'), href: '/about', id: 'about', icon: Info },
+    { label: t('nav.services'), href: '/services', id: 'services', icon: Layers, hasDropdown: true },
+    ...(showProjects ? [{ label: t('nav.projects'), href: '/projects', id: 'projects', icon: Building2 }] : []),
+    { label: t('nav.team'), href: '/team', id: 'team', icon: Users },
+    { label: t('nav.blog'), href: '/blog', id: 'blog', icon: FileEdit },
+    { label: t('nav.contact'), href: '/contact', id: 'contact', icon: Mail },
   ];
 
   const handleNavClick = (e, link) => {
@@ -246,8 +269,9 @@ export default function Header() {
     setActiveSection(link.id);
 
     if (link.id === 'services') {
-      if (location.pathname !== '/services') {
-        navigate('/services');
+      const target = buildLocalizedPath('/services', currentLang);
+      if (location.pathname !== target) {
+        navigate(target);
       }
       window.scrollTo(0, 0);
       return;
@@ -260,7 +284,7 @@ export default function Header() {
       link.id === 'team' ||
       link.id === 'projects'
     ) {
-      const target = `/${link.id}`;
+      const target = buildLocalizedPath(`/${link.id}`, currentLang);
       if (location.pathname !== target) {
         navigate(target);
       }
@@ -268,8 +292,9 @@ export default function Header() {
       return;
     }
 
-    if (location.pathname !== '/') {
-      navigate('/#' + link.id);
+    const homePath = buildLocalizedPath('/', currentLang);
+    if (cleanPath !== '/') {
+      navigate(homePath + '#' + link.id);
       setTimeout(() => {
         const el = document.getElementById(link.id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -289,7 +314,7 @@ export default function Header() {
     setServicesDropdownOpen(false);
     setMobileMenuOpen(false);
     setActiveSection('services');
-    navigate(`/services/${slug}`);
+    navigate(buildLocalizedPath(`/services/${slug}`, currentLang));
     window.scrollTo(0, 0);
   };
 
@@ -297,8 +322,9 @@ export default function Header() {
     e.preventDefault();
     setMobileMenuOpen(false);
     setActiveSection('home');
-    if (location.pathname !== '/') {
-      navigate('/');
+    const homePath = buildLocalizedPath('/', currentLang);
+    if (cleanPath !== '/') {
+      navigate(homePath);
     }
     window.scrollTo(0, 0);
   };
@@ -460,8 +486,33 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right Action: Mobile / Phone Number with warm frosted glass pill */}
-          <div className="hidden sm:flex items-center">
+          {/* Right Action: Language Switcher + Phone Number */}
+          <div className="hidden sm:flex items-center gap-2.5">
+            <div
+              className="inline-flex items-center rounded-full bg-black/35 border border-white/20 backdrop-blur-md p-0.5 shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {LANGUAGE_META.map((langItem) => {
+                const active = currentLang === langItem.code;
+                return (
+                  <button
+                    key={langItem.code}
+                    type="button"
+                    title={langItem.label}
+                    onClick={() => handleLanguageChange(langItem.code)}
+                    className={`px-2.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#f2ae38] text-[#061220] shadow-xs'
+                        : 'text-white/80 hover:text-white'
+                    }`}
+                  >
+                    {langItem.short}
+                  </button>
+                );
+              })}
+            </div>
+
             <a
               href={`tel:${sitePhone.replace(/[^0-9+]/g, '')}`}
               className="group inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-[13px] font-bold text-white bg-black/35 hover:bg-[#f2ae38] hover:text-[#061220] border border-white/20 hover:border-[#f2ae38] backdrop-blur-md transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
@@ -576,13 +627,33 @@ export default function Header() {
               </nav>
             </div>
 
-            <div className="pt-6 border-t border-white/10">
+            <div className="pt-6 border-t border-white/10 space-y-3">
+              <div className="flex items-center justify-between gap-1.5 rounded-xl bg-white/5 p-1 border border-white/10">
+                {LANGUAGE_META.map((langItem) => {
+                  const active = currentLang === langItem.code;
+                  return (
+                    <button
+                      key={langItem.code}
+                      type="button"
+                      onClick={() => handleLanguageChange(langItem.code)}
+                      className={`flex-1 py-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#d88918] text-[#071322]'
+                          : 'text-white/75 hover:text-white'
+                      }`}
+                    >
+                      {langItem.short}
+                    </button>
+                  );
+                })}
+              </div>
+
               <a
                 href={`tel:${sitePhone.replace(/[^0-9+]/g, '')}`}
                 className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-[#d88918] to-[#f2ae38] text-[#071322] font-bold text-xs uppercase tracking-wider shadow-lg"
               >
                 <Phone className="w-4 h-4" />
-                <span>Call Us</span>
+                <span>{t('common.callUs')}</span>
               </a>
             </div>
           </div>

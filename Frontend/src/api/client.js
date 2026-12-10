@@ -1,4 +1,5 @@
 import axios from 'axios';
+import i18n from '../i18n';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
@@ -6,6 +7,16 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
   timeout: 15000,
+});
+
+api.interceptors.request.use((config) => {
+  const lang = i18n.language || 'en';
+  config.headers = config.headers || {};
+  config.headers['X-Lang'] = lang;
+  if ((config.method || 'get').toLowerCase() === 'get') {
+    config.params = { lang, ...(config.params || {}) };
+  }
+  return config;
 });
 
 api.interceptors.response.use(
@@ -96,18 +107,20 @@ export const apiClient = {
 
   // Site Settings
   getSettings: async () => {
+    const lang = i18n.language || 'en';
+    const cacheKey = `griffin_site_settings_${lang}`;
     try {
-      const res = await api.get('/settings');
+      const res = await api.get('/settings', { params: { lang } });
       if (res?.data) {
         try {
-          localStorage.setItem('griffin_site_settings', JSON.stringify(res.data));
+          localStorage.setItem(cacheKey, JSON.stringify(res.data));
         } catch (_) {}
       }
       return res.data;
     } catch (err) {
       console.warn('API getSettings failed, falling back:', err.message);
       try {
-        const cached = localStorage.getItem('griffin_site_settings');
+        const cached = localStorage.getItem(cacheKey);
         if (cached) return JSON.parse(cached);
       } catch (_) {}
       return null;
@@ -115,8 +128,10 @@ export const apiClient = {
   },
 
   getCachedSettings: () => {
+    const lang = i18n.language || 'en';
+    const cacheKey = `griffin_site_settings_${lang}`;
     try {
-      const cached = localStorage.getItem('griffin_site_settings');
+      const cached = localStorage.getItem(cacheKey);
       if (cached) return JSON.parse(cached);
     } catch (_) {}
     return null;
@@ -135,7 +150,10 @@ export const apiClient = {
 
   // Submit Inquiry (Contact & Quote)
   submitInquiry: async (inquiryData) => {
-    const res = await api.post('/inquiries', inquiryData);
+    const res = await api.post('/inquiries', {
+      language: i18n.language || 'en',
+      ...inquiryData,
+    });
     return res.data || res;
   },
 

@@ -5,6 +5,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import { ENV } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
+import { localeMiddleware } from "./middlewares/locale.middleware.js";
 import apiRouter from "./routes/index.js";
 
 const app = express();
@@ -34,7 +35,7 @@ app.use(
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With", "X-Lang", "Accept-Language"],
   })
 );
 
@@ -63,6 +64,9 @@ app.get("/", (req, res) => {
     version: "1.0.0",
   });
 });
+
+// Locale resolution (?lang=en|pl|szl, X-Lang, Accept-Language)
+app.use(localeMiddleware);
 
 // API Routes
 app.use(ENV.API_PREFIX, apiRouter);

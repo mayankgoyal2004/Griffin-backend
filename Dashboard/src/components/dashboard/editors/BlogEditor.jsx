@@ -5,6 +5,7 @@ import Field from "@/components/dashboard/Field";
 import ImageField from "@/components/dashboard/ImageField";
 import PageHeader from "@/components/dashboard/PageHeader";
 import RichTextEditor from "@/components/dashboard/RichTextEditor";
+import LanguageTabs, { getLocalizedField, updateLocalizedForm } from "@/components/dashboard/LanguageTabs";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -35,6 +36,7 @@ const BLANK = {
 export default function BlogEditor({ postId, user }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(BLANK);
+  const [activeLang, setActiveLang] = useState("en");
   const [loading, setLoading] = useState(!!postId);
   const [saving, setSaving] = useState(false);
 
@@ -74,6 +76,9 @@ export default function BlogEditor({ postId, user }) {
       return next;
     });
   };
+
+  const getLoc = (key, altKey) => getLocalizedField(form, activeLang, key, altKey);
+  const setLoc = (key, value, altKey) => setForm((prev) => updateLocalizedForm(prev, activeLang, key, value, altKey));
 
   const save = async (publishValue) => {
     if (!form.title.trim()) {
@@ -137,20 +142,22 @@ export default function BlogEditor({ postId, user }) {
         </Button>
       </PageHeader>
 
+      <LanguageTabs activeLang={activeLang} onChange={setActiveLang} translations={form.translations} />
+
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <div className="gc-card space-y-4 p-5">
-            <Field label="Title" required value={form.title} onChange={(v) => set("title", v)} placeholder="How we plan a construction programme" />
+            <Field label="Title" required={activeLang === "en"} value={getLoc("title")} onChange={(v) => setLoc("title", v)} placeholder={form.title || "How we plan a construction programme"} />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="URL slug" value={form.slug} onChange={(v) => set("slug", v)} hint={`/blog/${slugify(form.slug || form.title)}`} />
+              <Field label="URL slug" value={form.slug} onChange={(v) => set("slug", v)} disabled={activeLang !== "en"} hint={`/blog/${slugify(form.slug || form.title)}`} />
               <Field label="Publication date" type="date" value={form.publication_date} onChange={(v) => set("publication_date", v)} />
             </div>
-            <Field label="Excerpt" type="textarea" rows={3} value={form.excerpt} onChange={(v) => set("excerpt", v)} hint="Shown in listings and previews." />
+            <Field label="Excerpt" type="textarea" rows={3} value={getLoc("excerpt")} onChange={(v) => setLoc("excerpt", v)} placeholder={activeLang !== "en" ? form.excerpt : undefined} hint="Shown in listings and previews." />
           </div>
 
           <div className="gc-card p-5">
             <h2 className="mb-3 font-heading text-lg font-semibold text-primary">Article content</h2>
-            <RichTextEditor value={form.content} onChange={(v) => set("content", v)} />
+            <RichTextEditor value={getLoc("content")} onChange={(v) => setLoc("content", v)} />
           </div>
 
           <div className="gc-card space-y-4 p-5">
@@ -181,11 +188,11 @@ export default function BlogEditor({ postId, user }) {
           <div className="gc-card space-y-4 p-5">
             <ImageField label="Featured image" value={form.featured_image} folder="Blog" onChange={(v) => set("featured_image", v)} />
             <Field label="Author" value={form.author} onChange={(v) => set("author", v)} />
-            <Field label="Category" value={form.category} onChange={(v) => set("category", v)} placeholder="Insights" />
+            <Field label="Category" value={getLoc("category")} onChange={(v) => setLoc("category", v)} placeholder={form.category || "Insights"} />
             <Field
               label="Tags"
-              value={(form.tags || []).join(", ")}
-              onChange={(v) => set("tags", v.split(",").map((tag) => tag.trim()).filter(Boolean))}
+              value={(Array.isArray(getLoc("tags")) ? getLoc("tags") : []).join(", ")}
+              onChange={(v) => setLoc("tags", v.split(",").map((tag) => tag.trim()).filter(Boolean))}
               hint="Separate tags with commas."
             />
           </div>

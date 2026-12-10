@@ -682,7 +682,13 @@ async function apiFetch(endpoint, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const url = `${API_BASE_URL}${endpoint}`;
+  const method = (options.method || "GET").toUpperCase();
+  let finalEndpoint = endpoint;
+  if (method === "GET" && !finalEndpoint.includes("includeTranslations=")) {
+    finalEndpoint += finalEndpoint.includes("?") ? "&includeTranslations=true" : "?includeTranslations=true";
+  }
+
+  const url = `${API_BASE_URL}${finalEndpoint}`;
   const response = await fetch(url, {
     ...options,
     headers,

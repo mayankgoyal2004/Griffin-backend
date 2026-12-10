@@ -79,6 +79,9 @@ function parsePageData(body) {
     data.lastRevised = body.lastRevised;
   }
   if (body.published !== undefined) data.published = Boolean(body.published);
+  if (body.translations !== undefined && typeof body.translations === "object") {
+    data.translations = body.translations;
+  }
   return data;
 }
 
@@ -86,7 +89,15 @@ export const getPages = asyncHandler(async (req, res) => {
   const pages = await prisma.websitePage.findMany({
     orderBy: { slug: "asc" },
   });
-  return res.status(200).json(new ApiResponse(200, pages.map(normalizeWebsitePage), "Pages fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      pages.map((p) =>
+        normalizeWebsitePage(p, { lang: req.lang, includeTranslations: req.includeTranslations })
+      ),
+      "Pages fetched successfully."
+    )
+  );
 });
 
 export const getPageBySlug = asyncHandler(async (req, res) => {
@@ -100,7 +111,13 @@ export const getPageBySlug = asyncHandler(async (req, res) => {
     throw new ApiError(404, `Page '${slug}' not found.`);
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeWebsitePage(page), "Page content fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeWebsitePage(page, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Page content fetched successfully."
+    )
+  );
 });
 
 export const updatePage = asyncHandler(async (req, res) => {

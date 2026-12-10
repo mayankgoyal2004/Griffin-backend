@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { projectsData } from '../data/websiteData';
 import { apiClient } from '../api/client';
@@ -8,6 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Projects({ pageData, onSelectProject }) {
+  const { t, i18n } = useTranslation();
   const [activeFilter, setActiveFilter] = useState('all');
   const [projectsList, setProjectsList] = useState(projectsData);
   const sectionRef = useRef(null);
@@ -38,7 +40,7 @@ export default function Projects({ pageData, onSelectProject }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   const filters = [
     { label: 'All Projects', value: 'all' },
@@ -84,17 +86,17 @@ export default function Projects({ pageData, onSelectProject }) {
         {/* Header & Filter Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            {(pageData?.sections?.projects_preview?.kicker ?? "Our work") ? (
+            {(pageData?.sections?.projects_preview?.kicker || t('projects.kicker')) ? (
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-[#b46e11]">
-                  {pageData?.sections?.projects_preview?.kicker ?? "Our work"}
+                  {pageData?.sections?.projects_preview?.kicker || t('projects.kicker')}
                 </span>
                 <span className="w-8 h-[2px] bg-[#d88918]" />
               </div>
             ) : null}
-            {(pageData?.sections?.projects_preview?.heading ?? "Featured Projects") ? (
+            {(pageData?.sections?.projects_preview?.heading || t('projects.heading')) ? (
               <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-[#142b45] tracking-tight whitespace-pre-line">
-                {pageData?.sections?.projects_preview?.heading ?? "Featured Projects"}
+                {pageData?.sections?.projects_preview?.heading || t('projects.heading')}
               </h2>
             ) : null}
           </div>

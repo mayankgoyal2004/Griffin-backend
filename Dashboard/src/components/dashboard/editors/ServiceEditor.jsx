@@ -6,6 +6,7 @@ import ImageField from "@/components/dashboard/ImageField";
 import GalleryField from "@/components/dashboard/GalleryField";
 import RepeaterField from "@/components/dashboard/RepeaterField";
 import PageHeader from "@/components/dashboard/PageHeader";
+import LanguageTabs, { getLocalizedField, updateLocalizedForm } from "@/components/dashboard/LanguageTabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -58,6 +59,7 @@ const BLANK = {
 export default function ServiceEditor({ serviceId, user }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(BLANK);
+  const [activeLang, setActiveLang] = useState("en");
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(!!serviceId);
   const [saving, setSaving] = useState(false);
@@ -128,6 +130,24 @@ export default function ServiceEditor({ serviceId, user }) {
       if (key === "display_order") next.displayOrder = value;
       return next;
     });
+  };
+
+  const setLoc = (key, value, altKey) => {
+    setForm((prev) => updateLocalizedForm(prev, activeLang, key, value, altKey));
+  };
+
+  const getLoc = (key, altKey) => getLocalizedField(form, activeLang, key, altKey);
+
+  const rawKeyFeatures = activeLang === "en"
+    ? (form.key_features || [])
+    : (form.translations?.[activeLang]?.keyFeatures ?? form.translations?.[activeLang]?.key_features ?? []);
+
+  const setLocFeatures = (list) => {
+    if (activeLang === "en") {
+      set("key_features", list);
+    } else {
+      setForm((prev) => updateLocalizedForm(prev, activeLang, "keyFeatures", list, "key_features"));
+    }
   };
 
   const save = async (publishValue) => {
@@ -213,6 +233,7 @@ export default function ServiceEditor({ serviceId, user }) {
       </PageHeader>
 
       <Tabs defaultValue="basics" className="space-y-4">
+        <LanguageTabs activeLang={activeLang} onChange={setActiveLang} translations={form.translations} />
         <TabsList className="bg-white">
           <TabsTrigger value="basics">Basics</TabsTrigger>
           <TabsTrigger value="hero">Hero</TabsTrigger>
@@ -223,17 +244,18 @@ export default function ServiceEditor({ serviceId, user }) {
         <TabsContent value="basics" className="mt-0 space-y-4">
           <div className="gc-card space-y-4 p-5">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Service title" required value={form.title} onChange={(v) => set("title", v)} placeholder="Real Estate Development" />
+              <Field label="Service title" required={activeLang === "en"} value={getLoc("title")} onChange={(v) => setLoc("title", v)} placeholder={form.title || "Real Estate Development"} />
               <Field
                 label="URL slug"
                 value={form.slug}
                 onChange={(v) => set("slug", v)}
+                disabled={activeLang !== "en"}
                 placeholder="real-estate-development"
                 hint={`Live URL: /services/${slugify(form.slug || form.title)}`}
               />
             </div>
-            <Field label="Short description" type="textarea" rows={2} value={form.short_description} onChange={(v) => set("short_description", v)} />
-            <Field label="Full description" type="textarea" rows={5} value={form.full_description} onChange={(v) => set("full_description", v)} />
+            <Field label="Short description" type="textarea" rows={2} value={getLoc("short_description", "shortDescription")} onChange={(v) => setLoc("short_description", v, "shortDescription")} placeholder={activeLang !== "en" ? form.short_description : undefined} />
+            <Field label="Full description" type="textarea" rows={5} value={getLoc("full_description", "fullDescription")} onChange={(v) => setLoc("full_description", v, "fullDescription")} placeholder={activeLang !== "en" ? form.full_description : undefined} />
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="Card image" value={form.card_image} onChange={(v) => set("card_image", v)} placeholder="Upload below" />
               <Field label="Display order" type="number" value={form.display_order} onChange={(v) => set("display_order", v)} />
@@ -248,21 +270,21 @@ export default function ServiceEditor({ serviceId, user }) {
                 Checkmark points displayed on the service card on the homepage.
               </p>
               <div className="space-y-2">
-                {(form.key_features || []).length === 0 && (
+                {rawKeyFeatures.length === 0 && (
                   <p className="rounded-md border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground">
                     No key points added yet. Add up to 4–5 bullet points for the service card.
                   </p>
                 )}
-                {(form.key_features || []).map((point, index) => (
+                {rawKeyFeatures.map((point, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <span className="w-6 text-center text-[11px] font-semibold text-muted-foreground">#{index + 1}</span>
                     <Input
                       value={point ?? ""}
                       placeholder="e.g. Master-planned residential & commercial complexes"
                       onChange={(e) => {
-                        const next = [...(form.key_features || [])];
+                        const next = [...rawKeyFeatures];
                         next[index] = e.target.value;
-                        set("key_features", next);
+                        setLocFeatures(next);
                       }}
                       className="h-9 flex-1 text-sm"
                     />
@@ -273,10 +295,10 @@ export default function ServiceEditor({ serviceId, user }) {
                       className="h-8 w-8 shrink-0"
                       disabled={index === 0}
                       onClick={() => {
-                        const next = [...(form.key_features || [])];
+                        const next = [...rawKeyFeatures];
                         const [moved] = next.splice(index, 1);
                         next.splice(index - 1, 0, moved);
-                        set("key_features", next);
+                        setLocFeatures(next);
                       }}
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
@@ -286,12 +308,12 @@ export default function ServiceEditor({ serviceId, user }) {
                       size="icon"
                       variant="ghost"
                       className="h-8 w-8 shrink-0"
-                      disabled={index === (form.key_features || []).length - 1}
+                      disabled={index === rawKeyFeatures.length - 1}
                       onClick={() => {
-                        const next = [...(form.key_features || [])];
+                        const next = [...rawKeyFeatures];
                         const [moved] = next.splice(index, 1);
                         next.splice(index + 1, 0, moved);
-                        set("key_features", next);
+                        setLocFeatures(next);
                       }}
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
@@ -301,7 +323,7 @@ export default function ServiceEditor({ serviceId, user }) {
                       size="icon"
                       variant="ghost"
                       className="h-8 w-8 shrink-0 text-destructive"
-                      onClick={() => set("key_features", (form.key_features || []).filter((_, i) => i !== index))}
+                      onClick={() => setLocFeatures(rawKeyFeatures.filter((_, i) => i !== index))}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -312,7 +334,7 @@ export default function ServiceEditor({ serviceId, user }) {
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => set("key_features", [...(form.key_features || []), ""])}
+                onClick={() => setLocFeatures([...rawKeyFeatures, ""])}
               >
                 <Plus className="mr-1.5 h-3.5 w-3.5" /> Add key point
               </Button>

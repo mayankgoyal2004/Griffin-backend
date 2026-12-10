@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Search,
   HardHat,
@@ -229,6 +230,7 @@ const CATEGORIES = [
 ];
 
 export default function Blog() {
+  const { i18n } = useTranslation();
   const [postsList, setPostsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All Articles');
@@ -252,7 +254,7 @@ export default function Blog() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   // Lock background scroll while reading an article in modal
   useEffect(() => {
@@ -321,7 +323,7 @@ export default function Blog() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   // Filter posts based on category and search query
   const filteredPosts = useMemo(() => {

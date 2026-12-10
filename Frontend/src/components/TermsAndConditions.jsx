@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   FileText,
   Layers,
@@ -154,6 +155,7 @@ function formatUpdatedDate(val) {
 
 export default function TermsAndConditions() {
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const [pageData, setPageData] = useState(null);
 
   usePageSeo(pageData, "Terms & Conditions", pageData?.subtitle);
@@ -168,7 +170,7 @@ export default function TermsAndConditions() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   const handleContactClick = () => {
     navigate("/contact");

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Phone,
   Mail,
@@ -9,8 +10,11 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/websiteData';
 import { apiClient } from '../api/client';
+import { buildLocalizedPath, stripLangPrefix } from '../i18n';
 
 export default function Footer({ showProjects: initialShowProjects }) {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || 'en';
   const cachedSettings = apiClient.getCachedSettings();
   const [siteSettings, setSiteSettings] = useState(cachedSettings);
   const [canShowProjects, setCanShowProjects] = useState(() => {
@@ -35,6 +39,8 @@ export default function Footer({ showProjects: initialShowProjects }) {
     }
   }, [initialShowProjects]);
 
+  const [footerServices, setFooterServices] = useState([]);
+
   useEffect(() => {
     let isMounted = true;
     apiClient.getSettings().then((settings) => {
@@ -49,10 +55,16 @@ export default function Footer({ showProjects: initialShowProjects }) {
         setCanShowProjects(visible);
       }
     });
+    apiClient.getServices().then((data) => {
+      const items = Array.isArray(data) ? data : data?.items;
+      if (isMounted && Array.isArray(items) && items.length > 0) {
+        setFooterServices(items.filter((s) => s.published !== false).slice(0, 4));
+      }
+    }).catch(() => {});
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [currentLang]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,10 +84,12 @@ export default function Footer({ showProjects: initialShowProjects }) {
 
   const handleLink = (e, path, hash) => {
     e.preventDefault();
+    const localizedPath = buildLocalizedPath(path, currentLang);
+    const cleanCurrent = stripLangPrefix(location.pathname);
 
     const isCurrentPage =
-      (path === location.pathname && !hash) ||
-      (path === '/' && location.pathname === '/' && (!hash || hash === '#home'));
+      (path === cleanCurrent && !hash) ||
+      (path === '/' && cleanCurrent === '/' && (!hash || hash === '#home'));
 
     // 1. If clicking the current page: smoothly glide all the way from bottom to top
     if (isCurrentPage) {
@@ -95,7 +109,7 @@ export default function Footer({ showProjects: initialShowProjects }) {
       const doNavigate = () => {
         if (navigated) return;
         navigated = true;
-        navigate(path + (hash || ''));
+        navigate(localizedPath + (hash || ''));
 
         if (hash && hash !== '#home') {
           setTimeout(() => {
@@ -251,17 +265,17 @@ export default function Footer({ showProjects: initialShowProjects }) {
           {/* Quick Links */}
           <div className="lg:col-span-2 sm:col-span-1">
             <h4 className="text-[11px] font-bold text-[#f2ae38] uppercase tracking-[0.16em] mb-4">
-              Quick Links
+              {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-2.5 text-xs">
               {[
-                { label: 'Home', path: '/', hash: '#home', isActive: location.pathname === '/' && (!location.hash || location.hash === '#home') },
-                { label: 'About', path: '/about', hash: '', isActive: location.pathname === '/about' },
-                { label: 'Services', path: '/services', hash: '', isActive: location.pathname.startsWith('/services') },
-                ...(canShowProjects ? [{ label: 'Projects', path: '/projects', hash: '', isActive: location.pathname === '/projects' }] : []),
-                { label: 'Team', path: '/team', hash: '', isActive: location.pathname === '/team' },
-                { label: 'Blog', path: '/blog', hash: '', isActive: location.pathname === '/blog' },
-                { label: 'Contact', path: '/contact', hash: '', isActive: location.pathname === '/contact' },
+                { label: t('nav.home'), path: '/', hash: '#home', isActive: stripLangPrefix(location.pathname) === '/' && (!location.hash || location.hash === '#home') },
+                { label: t('nav.about'), path: '/about', hash: '', isActive: stripLangPrefix(location.pathname) === '/about' },
+                { label: t('nav.services'), path: '/services', hash: '', isActive: stripLangPrefix(location.pathname).startsWith('/services') },
+                ...(canShowProjects ? [{ label: t('nav.projects'), path: '/projects', hash: '', isActive: stripLangPrefix(location.pathname) === '/projects' }] : []),
+                { label: t('nav.team'), path: '/team', hash: '', isActive: stripLangPrefix(location.pathname) === '/team' },
+                { label: t('nav.blog'), path: '/blog', hash: '', isActive: stripLangPrefix(location.pathname) === '/blog' },
+                { label: t('nav.contact'), path: '/contact', hash: '', isActive: stripLangPrefix(location.pathname) === '/contact' },
               ].map((item) => (
                 <li key={item.label}>
                   <a
@@ -283,31 +297,22 @@ export default function Footer({ showProjects: initialShowProjects }) {
           {/* Our Services */}
           <div className="lg:col-span-3 sm:col-span-1">
             <h4 className="text-[11px] font-bold text-[#f2ae38] uppercase tracking-[0.16em] mb-4">
-              Our Services
+              {t('footer.ourServices')}
             </h4>
             <ul className="space-y-2.5 text-xs">
-              {[
-                {
-                  label: 'Real Estate Development',
-                  path: '/services/real-estate-development',
-                  isActive: location.pathname.includes('real-estate'),
-                },
-                {
-                  label: 'Transport & Logistics',
-                  path: '/services/transport-and-logistics',
-                  isActive: location.pathname.includes('transport'),
-                },
-                {
-                  label: 'Architectural Planning & Design',
-                  path: '/services/architectural-planning-and-design',
-                  isActive: location.pathname.includes('architectural'),
-                },
-                {
-                  label: 'Infrastructure & Civil Works',
-                  path: '/services/infrastructure-and-civil-works',
-                  isActive: location.pathname.includes('infrastructure'),
-                },
-              ].map((item) => (
+              {(footerServices.length > 0
+                ? footerServices.map((s) => ({
+                    label: s.title,
+                    path: `/services/${s.slug}`,
+                    isActive: location.pathname.includes(s.slug),
+                  }))
+                : [
+                    { label: 'Real Estate Development', path: '/services/real-estate-development', isActive: location.pathname.includes('real-estate') },
+                    { label: 'Transport & Logistics', path: '/services/transport-and-logistics', isActive: location.pathname.includes('transport') },
+                    { label: 'Architectural Planning & Design', path: '/services/architectural-planning-and-design', isActive: location.pathname.includes('architectural') },
+                    { label: 'Infrastructure & Civil Works', path: '/services/infrastructure-and-civil-works', isActive: location.pathname.includes('infrastructure') },
+                  ]
+              ).map((item) => (
                 <li key={item.path}>
                   <a
                     href={item.path}
@@ -329,7 +334,7 @@ export default function Footer({ showProjects: initialShowProjects }) {
           {/* Contact Us */}
           <div className="lg:col-span-3 sm:col-span-1">
             <h4 className="text-[11px] font-bold text-[#f2ae38] uppercase tracking-[0.16em] mb-4">
-              Contact Us
+              {t('footer.contactUs')}
             </h4>
             <ul className="space-y-3 text-xs text-[#c1cfdb]">
               <li className="flex items-start gap-2.5">
@@ -357,29 +362,29 @@ export default function Footer({ showProjects: initialShowProjects }) {
           <div>
             {siteSettings?.copyright_text
               ? siteSettings.copyright_text.replace('{year}', new Date().getFullYear())
-              : `© ${new Date().getFullYear()} ${siteSettings?.company_name || 'Griffin Construction'}. All rights reserved.`}
+              : t('footer.copyright', { year: new Date().getFullYear() })}
           </div>
           <div className="flex items-center gap-2">
             <a
               href={siteSettings?.privacy_link || siteSettings?.privacyLink || "/privacy-policy"}
               onClick={(e) => handleLink(e, siteSettings?.privacy_link || siteSettings?.privacyLink || '/privacy-policy', '')}
               className={`transition-colors cursor-pointer ${
-                location.pathname === '/privacy-policy' ? 'text-[#f2ae38] font-semibold' : 'hover:text-white'
+                stripLangPrefix(location.pathname) === '/privacy-policy' ? 'text-[#f2ae38] font-semibold' : 'hover:text-white'
               }`}
             >
-              Privacy Policy
+              {t('footer.privacyPolicy')}
             </a>
             <span>|</span>
             <a
               href={siteSettings?.terms_link || siteSettings?.termsLink || "/terms-and-conditions"}
               onClick={(e) => handleLink(e, siteSettings?.terms_link || siteSettings?.termsLink || '/terms-and-conditions', '')}
               className={`transition-colors cursor-pointer ${
-                location.pathname === '/terms-and-conditions' || location.pathname === '/terms'
+                stripLangPrefix(location.pathname) === '/terms-and-conditions' || stripLangPrefix(location.pathname) === '/terms'
                   ? 'text-[#f2ae38] font-semibold'
                   : 'hover:text-white'
               }`}
             >
-              Terms &amp; Conditions
+              {t('footer.termsConditions')}
             </a>
           </div>
         </div>

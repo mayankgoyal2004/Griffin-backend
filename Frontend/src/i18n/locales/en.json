@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "team": "Team",
+    "blog": "Blog",
+    "contact": "Contact",
+    "getQuote": "Get a Quote",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "readMore": "Read More",
+    "viewAll": "View All",
+    "backToHome": "Back to Home",
+    "loading": "Loading...",
+    "sendMessage": "Send Message",
+    "sending": "Sending...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "close": "Close",
+    "all": "All",
+    "search": "Search",
+    "callUs": "Call Us",
+    "emailUs": "Email Us",
+    "visitUs": "Visit Us",
+    "workingHours": "Working Hours",
+    "getDirections": "Get Directions",
+    "openInMaps": "Open in Maps",
+    "ourLocation": "Our Location",
+    "findUsHere": "Find Us Here",
+    "findUsDesc": "Visit our office or get in touch online. We're always happy to help."
+  },
+  "hero": {
+    "kicker": "BUILDING TOMORROW",
+    "headlineLine1": "Your Nest,",
+    "headlineLine2": "Our Business.",
+    "subtitle": "Construction solutions for residential, commercial and infrastructure projects.",
+    "ctaPrimary": "Explore Services",
+    "ctaSecondary": "Request a Quote"
+  },
+  "services": {
+    "kicker": "WHAT WE DO",
+    "heading": "Explore Our Services",
+    "subtitle": "We connect places, people and opportunities through reliable and modern construction solutions.",
+    "learnMore": "Learn More",
+    "allServices": "All Services",
+    "overview": "Overview",
+    "whatWeOffer": "What We Offer",
+    "ourProcess": "Our Process",
+    "whyChoose": "Why Choose Griffin",
+    "faqs": "Frequently Asked Questions"
+  },
+  "about": {
+    "kicker": "About Griffin",
+    "heading": "A Construction Partner Built on Strength & Trust",
+    "learnMore": "Learn More"
+  },
+  "projects": {
+    "kicker": "Our Work",
+    "heading": "Featured Projects",
+    "allCategories": "All",
+    "viewProject": "View Project",
+    "statusOngoing": "Ongoing",
+    "statusCompleted": "Completed",
+    "statusPlanning": "Planning",
+    "noProjects": "No projects found in this category."
+  },
+  "team": {
+    "kicker": "OUR TEAM",
+    "heading": "The People Behind Griffin",
+    "meetTeam": "Meet Our Team"
+  },
+  "advantage": {
+    "kicker": "Why choose us",
+    "heading": "The Griffin Advantage"
+  },
+  "contactBanner": {
+    "heading": "Let's Build Your Next Project",
+    "subtitle": "Get in touch with our team for a consultation and a detailed quote.",
+    "cta": "Contact Us"
+  },
+  "contact": {
+    "kicker": "GET IN TOUCH",
+    "heading": "Contact Us",
+    "subtitle": "Have a project in mind? Reach out to our team for a consultation or estimate.",
+    "formTitle": "Send Us a Message",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your full name",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "+48 123 456 789",
+    "projectTypeLabel": "Project Type",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "How can we help?",
+    "messageLabel": "Project Details / Message",
+    "messagePlaceholder": "Tell us about your project scope, location, and timeline...",
+    "submitBtn": "Send Inquiry",
+    "successTitle": "Message Sent!",
+    "successMessage": "Thank you for contacting us. Our team will review your inquiry and respond shortly.",
+    "errorRequired": "Please fill in all required fields.",
+    "errorInvalidEmail": "Please enter a valid email address."
+  },
+  "quoteModal": {
+    "title": "Request a Project Quote",
+    "subtitle": "Share your project details and our engineering team will prepare a tailored estimate.",
+    "submit": "Submit Quote Request",
+    "successTitle": "Quote Request Received!",
+    "successMessage": "Thank you! Our team will get back to you within 24 hours.",
+    "projectTypes": {
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "industrial": "Industrial",
+      "infrastructure": "Infrastructure",
+      "other": "Other"
+    }
+  },
+  "blog": {
+    "kicker": "INSIGHTS & NEWS",
+    "heading": "Construction Insights",
+    "subtitle": "Expert articles, project updates, and engineering perspectives.",
+    "readArticle": "Read Article",
+    "minRead": "min read",
+    "allPosts": "All",
+    "featured": "Featured",
+    "noPosts": "No articles found."
+  },
+  "legal": {
+    "lastUpdated": "LAST UPDATED",
+    "quickLinks": "QUICK LINKS",
+    "privacyTrustTitle": "Your Trust, Our Priority",
+    "privacyTrustDesc": "We value your privacy and are committed to keeping your information safe and secure.",
+    "termsTitle": "Clear & Fair Terms",
+    "termsDesc": "These terms ensure a transparent and reliable working relationship with our clients."
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "ourServices": "Our Services",
+    "contactUs": "Contact Us",
+    "newsletterTitle": "Newsletter",
+    "newsletterDesc": "Subscribe for project updates and construction insights.",
+    "newsletterPlaceholder": "Enter your email",
+    "subscribe": "Subscribe",
+    "subscribed": "Subscribed!",
+    "privacyPolicy": "Privacy Policy",
+    "termsConditions": "Terms & Conditions",
+    "copyright": "© {{year}} Griffin Construction. All rights reserved."
+  }
+}

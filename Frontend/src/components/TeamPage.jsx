@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Users,
   HardHat,
@@ -88,6 +89,7 @@ export const TEAM_MEMBERS = [
 
 export default function TeamPage({ onOpenQuote }) {
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const [teamList, setTeamList] = useState(TEAM_MEMBERS);
   const [pageData, setPageData] = useState(null);
 
@@ -101,7 +103,7 @@ export default function TeamPage({ onOpenQuote }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   useEffect(() => {
     let isMounted = true;

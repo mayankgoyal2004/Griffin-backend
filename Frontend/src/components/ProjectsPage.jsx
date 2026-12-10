@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Home,
   Building2,
@@ -167,6 +168,7 @@ const CATEGORIES = [
 
 export default function ProjectsPage({ onSelectProject, onOpenQuote }) {
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("all");
   const [projectsList, setProjectsList] = useState(ALL_PROJECTS);
   const [pageData, setPageData] = useState(null);
@@ -184,7 +186,7 @@ export default function ProjectsPage({ onSelectProject, onOpenQuote }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [i18n.language]);
 
   useEffect(() => {
     let isMounted = true;

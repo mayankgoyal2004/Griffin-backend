@@ -97,6 +97,7 @@ export const createInquiry = asyncHandler(async (req, res) => {
       projectType: resolvedType,
       message: message || "",
       status: "NEW",
+      language: req.body.language || req.lang || "en",
     },
   });
 

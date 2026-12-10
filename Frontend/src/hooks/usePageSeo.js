@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import i18n, { SUPPORTED_LANGUAGES, buildLocalizedPath, stripLangPrefix } from '../i18n';
 
 /**
  * Dynamically updates document.title and <meta> tags in <head> based on CMS pageData
@@ -76,10 +77,30 @@ export function usePageSeo(pageData, fallbackTitle = 'Griffin Construction', fal
       pageData.robotsIndex !== false && pageData.robots_index !== false && pageData.published !== false;
     setMetaTag('name', 'robots', allowIndex ? 'index, follow' : 'noindex, nofollow');
 
-    // 6. Canonical URL
+    // 6. Canonical URL & hreflang alternates
     const canonical = pageData.canonicalUrl || pageData.canonical_url || window.location.href;
     setLinkTag('canonical', canonical);
-  }, [pageData, fallbackTitle, fallbackDesc]);
+
+    const activeLang = i18n.language || 'en';
+    document.documentElement.lang = activeLang;
+
+    const baseRoute = stripLangPrefix(window.location.pathname);
+    const origin = window.location.origin;
+    const setHrefLang = (hreflang, href) => {
+      let el = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+      if (!el) {
+        el = document.createElement('link');
+        el.setAttribute('rel', 'alternate');
+        el.setAttribute('hreflang', hreflang);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('href', href);
+    };
+    SUPPORTED_LANGUAGES.forEach((l) => {
+      setHrefLang(l, `${origin}${buildLocalizedPath(baseRoute, l)}`);
+    });
+    setHrefLang('x-default', `${origin}${buildLocalizedPath(baseRoute, 'en')}`);
+  }, [pageData, fallbackTitle, fallbackDesc, i18n.language]);
 }
 
 export default usePageSeo;

@@ -1,13 +1,16 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { apiClient } from "../api/client";
+import { buildLocalizedPath } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About({ pageData: initialPageData, onOpenQuote }) {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
   const sectionRef = useRef(null);
   const mainPhotoRef = useRef(null);
   const insetPhotoRef = useRef(null);
@@ -99,9 +102,8 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
 
   const aboutSection = pageData?.sections?.about_preview;
 
-  const kicker = aboutSection?.kicker ?? "About Griffin";
-  const heading =
-    aboutSection?.heading ?? "A Construction Partner Built on Strength & Trust";
+  const kicker = aboutSection?.kicker || t("about.kicker");
+  const heading = aboutSection?.heading || t("about.heading");
   const description =
     aboutSection?.description ??
     "Griffin Construction is a modern construction and real estate company committed to delivering high-quality, sustainable, and value-driven projects. We combine industry expertise, advanced technology and a commitment to excellence to build spaces that last.";
@@ -118,7 +120,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
   const badge3 = aboutSection?.badge_3 ?? "Sustainable";
   const badge4 = aboutSection?.badge_4 ?? "On-Time Delivery";
 
-  const ctaText = aboutSection?.cta_text ?? "Learn More";
+  const ctaText = aboutSection?.cta_text || t("about.learnMore");
   const ctaLink = aboutSection?.cta_link ?? "#quote";
 
   const stat1Val = aboutSection?.stat_1_val ?? "10+";
@@ -132,7 +134,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
     if (ctaLink === "#quote" || ctaLink === "#contact") {
       if (onOpenQuote) onOpenQuote();
     } else if (ctaLink?.startsWith("/")) {
-      navigate(ctaLink);
+      navigate(buildLocalizedPath(ctaLink, i18n.language));
       window.scrollTo(0, 0);
     } else if (ctaLink) {
       window.location.href = ctaLink;

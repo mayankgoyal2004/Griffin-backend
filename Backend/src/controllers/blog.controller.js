@@ -26,6 +26,9 @@ function parseBlogData(body) {
     const raw = body.publicationDate ?? body.publication_date;
     data.publicationDate = raw ? new Date(raw) : new Date();
   }
+  if (body.translations !== undefined && typeof body.translations === "object") {
+    data.translations = body.translations;
+  }
   return data;
 }
 
@@ -71,7 +74,9 @@ export const getBlogPosts = asyncHandler(async (req, res) => {
     new ApiResponse(
       200,
       {
-        items: posts.map(normalizeBlogPost),
+        items: posts.map((p) =>
+          normalizeBlogPost(p, { lang: req.lang, includeTranslations: req.includeTranslations })
+        ),
         pagination: {
           total,
           page: parseInt(page, 10),
@@ -96,7 +101,13 @@ export const getBlogPostBySlug = asyncHandler(async (req, res) => {
     throw new ApiError(404, `Post '${slug}' not found.`);
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeBlogPost(post), "Blog post fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeBlogPost(post, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Blog post fetched successfully."
+    )
+  );
 });
 
 export const getBlogPostById = asyncHandler(async (req, res) => {
@@ -109,7 +120,13 @@ export const getBlogPostById = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Blog post not found.");
   }
 
-  return res.status(200).json(new ApiResponse(200, normalizeBlogPost(post), "Blog post fetched successfully."));
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      normalizeBlogPost(post, { lang: req.lang, includeTranslations: req.includeTranslations }),
+      "Blog post fetched successfully."
+    )
+  );
 });
 
 export const createBlogPost = asyncHandler(async (req, res) => {

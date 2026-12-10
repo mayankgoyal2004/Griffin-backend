@@ -5,6 +5,7 @@ import Field from "@/components/dashboard/Field";
 import ImageField from "@/components/dashboard/ImageField";
 import GalleryField from "@/components/dashboard/GalleryField";
 import PageHeader from "@/components/dashboard/PageHeader";
+import LanguageTabs, { getLocalizedField, updateLocalizedForm } from "@/components/dashboard/LanguageTabs";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -39,6 +40,7 @@ const BLANK = {
 export default function ProjectEditor({ projectId, user }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(BLANK);
+  const [activeLang, setActiveLang] = useState("en");
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(!!projectId);
   const [saving, setSaving] = useState(false);
@@ -81,6 +83,9 @@ export default function ProjectEditor({ projectId, user }) {
       return next;
     });
   };
+
+  const getLoc = (key, altKey) => getLocalizedField(form, activeLang, key, altKey);
+  const setLoc = (key, value, altKey) => setForm((prev) => updateLocalizedForm(prev, activeLang, key, value, altKey));
 
   const save = async (publishValue) => {
     if (!form.name.trim()) {
@@ -143,20 +148,22 @@ export default function ProjectEditor({ projectId, user }) {
         </Button>
       </PageHeader>
 
+      <LanguageTabs activeLang={activeLang} onChange={setActiveLang} translations={form.translations} />
+
       <div className="space-y-4">
         <div className="gc-card space-y-4 p-5">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Project name" required value={form.name} onChange={(v) => set("name", v)} placeholder="Griffin Heights Residences" />
-            <Field label="URL slug" value={form.slug} onChange={(v) => set("slug", v)} hint={`Live URL: /projects/${slugify(form.slug || form.name)}`} />
+            <Field label="Project name" required={activeLang === "en"} value={getLoc("name")} onChange={(v) => setLoc("name", v)} placeholder={form.name || "Griffin Heights Residences"} />
+            <Field label="URL slug" value={form.slug} onChange={(v) => set("slug", v)} disabled={activeLang !== "en"} hint={`Live URL: /projects/${slugify(form.slug || form.name)}`} />
             <Field label="Category" type="select" options={PROJECT_CATEGORIES} value={form.category} onChange={(v) => set("category", v)} />
             <Field label="Project status" type="select" options={PROJECT_STATUSES} value={form.status} onChange={(v) => set("status", v)} />
-            <Field label="Location" value={form.location} onChange={(v) => set("location", v)} placeholder="Pune, Maharashtra" />
+            <Field label="Location" value={getLoc("location")} onChange={(v) => setLoc("location", v)} placeholder={form.location || "Pune, Maharashtra"} />
             <Field label="Client name (optional)" value={form.client_name} onChange={(v) => set("client_name", v)} />
             <Field label="Start date" type="date" value={form.start_date} onChange={(v) => set("start_date", v)} />
             <Field label="Completion date" type="date" value={form.completion_date} onChange={(v) => set("completion_date", v)} />
           </div>
-          <Field label="Short description" type="textarea" rows={2} value={form.short_description} onChange={(v) => set("short_description", v)} />
-          <Field label="Detailed description" type="textarea" rows={6} value={form.full_description} onChange={(v) => set("full_description", v)} />
+          <Field label="Short description" type="textarea" rows={2} value={getLoc("short_description", "shortDescription")} onChange={(v) => setLoc("short_description", v, "shortDescription")} placeholder={activeLang !== "en" ? form.short_description : undefined} />
+          <Field label="Detailed description" type="textarea" rows={6} value={getLoc("full_description", "fullDescription")} onChange={(v) => setLoc("full_description", v, "fullDescription")} placeholder={activeLang !== "en" ? form.full_description : undefined} />
           <Field
             label="Project features"
             type="textarea"
