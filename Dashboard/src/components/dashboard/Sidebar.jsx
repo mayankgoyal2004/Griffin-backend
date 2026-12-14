@@ -104,6 +104,7 @@ export default function Sidebar({ open, onClose, isAdmin }) {
                     key={item.to}
                     to={item.to}
                     onClick={onClose}
+                    activeOptions={{ exact: item.to === "/dashboard" }}
                     activeProps={{ className: "bg-accent text-accent-foreground font-semibold" }}
                     inactiveProps={{ className: "text-white/70 hover:bg-white/5 hover:text-white" }}
                     className="mb-0.5 flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] transition-colors"
