@@ -27,7 +27,7 @@ const defaultAboutData = {
     kicker: "OUR STORY",
     heading: "A Trusted Partner in Construction",
     description:
-      "Griffin Construction is a modern construction and real estate company focused on delivering high-quality, sustainable, and future-ready spaces. With a strong commitment to quality, innovation, and timely delivery, we bring ideas to life — from concept to completion.",
+      "Griffin is a trusted brokership and advisory firm specializing in trading estates, certified building inspections, and transport & logistics. With a strong commitment to transparency, accuracy, and timely service, we help clients buy, inspect, and move assets with confidence.",
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
     inset_image:
@@ -48,13 +48,13 @@ const defaultAboutData = {
     kicker: "OUR MISSION & VISION",
     heading: "Driven by Purpose, Built for the Future",
     description:
-      "Our mission is to deliver exceptional construction solutions while our vision is to build a better, more sustainable built environment for future generations.",
+      "Our mission is to deliver transparent estate brokership, thorough building inspections, and dependable transport services that empower confident property and logistics decisions.",
     mission_title: "Our Mission",
     mission_description:
-      "To deliver high-quality, safe, and sustainable construction solutions that exceed client expectations.",
+      "To provide accurate property valuations, certified building inspections, and reliable transport coordination that exceed client expectations.",
     vision_title: "Our Vision",
     vision_description:
-      "To be a leading construction company known for trust, innovation, and lasting value.",
+      "To be the premier brokership and inspection partner known for integrity, clarity, and dependable service.",
   },
   core_values: {
     kicker: "OUR CORE VALUES",
@@ -256,7 +256,7 @@ export default function AboutPage({ onOpenQuote }) {
                     story.image ||
                     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
                   }
-                  alt={story.heading || "Griffin Construction Project"}
+                  alt={story.heading || "Griffin Real Estate & Inspections"}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     e.currentTarget.src = '/Golden-Riverside-Castle.png';

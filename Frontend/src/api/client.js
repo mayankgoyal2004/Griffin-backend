@@ -1,5 +1,5 @@
 import axios from 'axios';
-import i18n from '../i18n';
+import i18n, { DEFAULT_LANGUAGE } from '../i18n';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
@@ -10,7 +10,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const lang = i18n.language || 'en';
+  const lang = i18n.language || DEFAULT_LANGUAGE;
   config.headers = config.headers || {};
   config.headers['X-Lang'] = lang;
   if ((config.method || 'get').toLowerCase() === 'get') {
@@ -107,7 +107,7 @@ export const apiClient = {
 
   // Site Settings
   getSettings: async () => {
-    const lang = i18n.language || 'en';
+    const lang = i18n.language || DEFAULT_LANGUAGE;
     const cacheKey = `griffin_site_settings_${lang}`;
     try {
       const res = await api.get('/settings', { params: { lang } });
@@ -128,7 +128,7 @@ export const apiClient = {
   },
 
   getCachedSettings: () => {
-    const lang = i18n.language || 'en';
+    const lang = i18n.language || DEFAULT_LANGUAGE;
     const cacheKey = `griffin_site_settings_${lang}`;
     try {
       const cached = localStorage.getItem(cacheKey);
@@ -151,7 +151,7 @@ export const apiClient = {
   // Submit Inquiry (Contact & Quote)
   submitInquiry: async (inquiryData) => {
     const res = await api.post('/inquiries', {
-      language: i18n.language || 'en',
+      language: i18n.language || DEFAULT_LANGUAGE,
       ...inquiryData,
     });
     return res.data || res;

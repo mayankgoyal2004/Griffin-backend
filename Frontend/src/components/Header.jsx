@@ -93,7 +93,7 @@ export default function Header() {
     cachedSettings?.logo || '/logo.png'
   );
   const [companyName, setCompanyName] = useState(
-    cachedSettings?.company_name || cachedSettings?.companyName || 'Griffin Construction'
+    cachedSettings?.company_name || cachedSettings?.companyName || 'Griffin'
   );
   const [showProjects, setShowProjects] = useState(() => {
     if (cachedSettings) {

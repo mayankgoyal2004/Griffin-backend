@@ -106,7 +106,7 @@ export default function About({ pageData: initialPageData, onOpenQuote }) {
   const heading = aboutSection?.heading || t("about.heading");
   const description =
     aboutSection?.description ??
-    "Griffin Construction is a modern construction and real estate company committed to delivering high-quality, sustainable, and value-driven projects. We combine industry expertise, advanced technology and a commitment to excellence to build spaces that last.";
+    "Griffin is a trusted brokership and service partner specializing in trading estates, certified building inspections, and reliable transport & logistics. We combine market expertise, thorough technical assessments, and dependable execution to deliver lasting value.";
 
   const mainImage =
     aboutSection?.main_image ||

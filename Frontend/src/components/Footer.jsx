@@ -187,7 +187,7 @@ export default function Footer({ showProjects: initialShowProjects }) {
             >
               <img
                 src={siteSettings?.footer_logo || siteSettings?.footerLogo || siteSettings?.logo || "/logo-light.png"}
-                alt={siteSettings?.company_name || siteSettings?.companyName || "Griffin Construction"}
+                alt={siteSettings?.company_name || siteSettings?.companyName || "Griffin"}
                 className="h-13 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
               />
             </a>

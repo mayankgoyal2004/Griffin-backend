@@ -112,7 +112,7 @@ export default function TeamPage({ onOpenQuote }) {
         const mapped = members.map((m) => ({
           name: m.fullName || m.full_name || m.name,
           role: m.designation || m.role || 'Project Lead',
-          bio: m.shortBio || m.short_bio || m.bio || 'Contributing expertise and excellence to Griffin Construction developments.',
+          bio: m.shortBio || m.short_bio || m.bio || 'Contributing expertise and excellence to Griffin brokership, inspection, and transport operations.',
           image: m.photo || m.image || 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
           linkedin: m.linkedin_url || m.linkedinUrl || m.linkedin || '',
           instagram: m.instagram_url || m.instagramUrl || m.instagram || '',

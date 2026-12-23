@@ -25,7 +25,7 @@ const defaultPrivacySections = [
     key: "introduction",
     heading: "Introduction",
     description:
-      "At Griffin Construction, we are committed to protecting your privacy and ensuring that your personal information is handled in a safe and responsible manner. This Privacy Policy outlines how we collect, use, store, and protect your data when you visit our website, interact with our services, or communicate with us.\n\nBy using our website, you agree to the terms of this Privacy Policy. If you do not agree with these terms, please do not use our website.",
+      "At Griffin, we are committed to protecting your privacy and ensuring that your personal information is handled in a safe and responsible manner. This Privacy Policy outlines how we collect, use, store, and protect your data when you visit our website, interact with our services, or communicate with us.\n\nBy using our website, you agree to the terms of this Privacy Policy. If you do not agree with these terms, please do not use our website.",
   },
   {
     key: "information-we-collect",

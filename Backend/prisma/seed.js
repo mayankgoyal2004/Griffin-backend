@@ -464,7 +464,21 @@ async function main() {
       featured: true,
       published: true,
       featuredImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
-      tags: ["Sustainability", "Innovation", "Green Building"]
+      tags: ["Sustainability", "Innovation", "Green Building"],
+      translations: {
+        pl: {
+          title: "Przyszłość zrównoważonego budownictwa",
+          category: "Budownictwo",
+          excerpt: "Dowiedz się, jak ekologiczne materiały, inteligentne projektowanie i zielone standardy kształtują nowoczesne nieruchomości.",
+          content: `<p class="lead">Branża budowlana i nieruchomości przechodzi głęboką transformację. Ekologiczne materiały i nowoczesne standardy energetyczne stają się fundamentem współczesnych inwestycji.</p><h3>1. Materiały niskoemisyjne</h3><p>Nowoczesne konstrukcje wykorzystują drewno klejone krzyżowo (CLT) oraz betony geopolimerowe, które znacząco obniżają ślad węglowy budynku.</p><h3>2. Inteligentne systemy energetyczne</h3><p>Pasywna architektura solarna, wydajna izolacja termiczna i zintegrowane instalacje fotowoltaiczne minimalizują koszty utrzymania obiektów.</p><h3>3. Cykl życia budynku</h3><p>Komponenty modułowe i paszporty materiałowe ułatwiają późniejszą modernizację oraz ocenę techniczną podczas inspekcji.</p>`
+        },
+        szl: {
+          title: "Przyszłość ekologicznego budownictwa",
+          category: "Budownictwo",
+          excerpt: "Ôbejrzyj, jak ekologiczne materyje, mōndre projektowanie i zielōne standardy tworzōm nowoczesne niyruchōmości.",
+          content: `<p class="lead">Branża budowano i niyruchōmości fest sie zmiynio. Ekologiczne materyje i nowoczesne standardy ynergetyczne stŏwajōm sie podstawōm dzisiyjszych inwestycyji.</p><h3>1. Materyje niskoemisyjne</h3><p>Nowoczesne kōnstrukcyje używajōm drzewa klejōnego i nowoczesnych betōnōw, kere ôbniżajōm ślad wynglowy budōnku.</p><h3>2. Mōndre systymy ynergetyczne</h3><p>Pasywno architektura, dobro izolacyjo i fotowoltaika zmniyjszajōm koszty utrzymanio ôbiektōw.</p><h3>3. Cykl życio budōnku</h3><p>Modułowe elymynty ułatwiajōm późniyjszo modernizacyjo i kōntrola techniczno budōnku.</p>`
+        }
+      }
     },
     {
       title: "Top 5 Real Estate Investment Tips for 2026",
@@ -477,7 +491,21 @@ async function main() {
       featured: false,
       published: true,
       featuredImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-      tags: ["Real Estate", "Investment", "Commercial"]
+      tags: ["Real Estate", "Investment", "Commercial"],
+      translations: {
+        pl: {
+          title: "5 kluczowych wskazówek inwestycyjnych na rynku nieruchomości w 2026 roku",
+          category: "Nieruchomości",
+          excerpt: "Praktyczne porady, które pomogą Ci podejmować trafniejsze i bardziej zyskowne decyzje przy zakupie i obrocie nieruchomościami.",
+          content: `<p class="lead">Skuteczne inwestowanie w nieruchomości wymaga analizy lokalizacji, stanu technicznego budynku oraz potencjału długoterminowego wzrostu wartości.</p><h3>1. Wybieraj dobrze skomunikowane lokalizacje</h3><p>Dostęp do głównych tras komunikacyjnych i transportu publicznego niezmiennie napędza wzrost wartości gruntów i obiektów.</p><h3>2. Weryfikuj stan techniczny przed zakupem</h3><p>Profesjonalna inspekcja budowlana pozwala uniknąć ukrytych kosztów remontowych i precyzyjnie wycenić nieruchomość.</p><h3>3. Dywersyfikuj portfel</h3><p>Łączenie lokali mieszkaniowych, komercyjnych i gruntów inwestycyjnych zwiększa bezpieczeństwo kapitału.</p>`
+        },
+        szl: {
+          title: "5 kluczowych porad inwestycyjnych na rynku niyruchōmości w 2026 roku",
+          category: "Niyruchōmości",
+          excerpt: "Praktyczne porady, kere pōmogōm Ci lepij kupować, przedŏwać i inwestować w niyruchōmości.",
+          content: `<p class="lead">Dobre inwestowanie w niyruchōmości wymŏgŏ analizy placu, stanu technicznego budōnku i potencjału wzrōstu wartości.</p><h3>1. Wybiyrej dobrze skōmunikowane place</h3><p>Bliskość drōg i kōmunikacyje dycki podnosi wartość grōntōw i budōnkōw.</p><h3>2. Sprawdzej stan techniczny przed zakupym</h3><p>Fachowo kōntrola budōnku pōmŏgŏ uniknōńć ukrytych kosztōw rymōntu.</p><h3>3. Rōżnicuj swój portfel</h3><p>Łōnczynie miyszkań, lokali kōmercyjnych i grōntōw zwiynkszo bezpieczyństwo kapitału.</p>`
+        }
+      }
     },
     {
       title: "How to Choose the Right Construction Partner",
@@ -490,7 +518,21 @@ async function main() {
       featured: false,
       published: true,
       featuredImage: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
-      tags: ["Contracting", "Architecture", "Engineering"]
+      tags: ["Contracting", "Architecture", "Engineering"],
+      translations: {
+        pl: {
+          title: "Jak wybrać odpowiedniego partnera do inspekcji i obsługi nieruchomości",
+          category: "Budownictwo",
+          excerpt: "Najważniejsze czynniki, które warto wziąć pod uwagę przy wyborze rzetelnego partnera w obrocie nieruchomościami i przeglądach technicznych.",
+          content: `<p class="lead">Wybór sprawdzonego zespołu do pośrednictwa, inspekcji i logistyki ma kluczowe znaczenie dla bezpieczeństwa transakcji i terminowości realizacji.</p><h3>1. Przejrzyste zasady i wycena</h3><p>Szukaj partnerów oferujących jasne warunki współpracy oraz dokładne raporty techniczne jeszcze przed podjęciem decyzji zakupowej.</p><h3>2. Udokumentowane doświadczenie i uprawnienia</h3><p>Certyfikowani inspektorzy i licencjonowani pośrednicy gwarantują zgodność z przepisami prawa budowlanego.</p><h3>3. Kompleksowe wsparcie logistyczne</h3><p>Połączenie doradztwa, inspekcji i sprawnego transportu pozwala zaoszczędzić czas i uniknąć przestojów.</p>`
+        },
+        szl: {
+          title: "Jak wybrać dobrego partnera do kōntroli i ôbsługi niyruchōmości",
+          category: "Budownictwo",
+          excerpt: "Nojważniyjsze rzeczy, na kere warto patrzyć przy wyborze rzetelnego partnera do niyruchōmości i kōntroli.",
+          content: `<p class="lead">Wybōr sprawdzonego zespołu do pośrednictwa, kōntroli i transportu mŏ kluczowe znaczenie do bezpieczyństwa transakcyje.</p><h3>1. Jasne zasady i wycena</h3><p>Szukej partnerōw, kerzi dajōm przejrziste warunki i dokładne raporty techniczne przed zakupym.</p><h3>2. Doświadczynie i uprawniynia</h3><p>Certyfikowani inspektorzy gwarantujōm zgodność z przepisami.</p><h3>3. Kōmpleksowo pōmoc transportowo</h3><p>Połōnczynie doradztwa, kōntroli i transportu ôszczydzo czas i pijōndze.</p>`
+        }
+      }
     },
     {
       title: "The Role of Technology in Modern Construction",
@@ -503,7 +545,21 @@ async function main() {
       featured: false,
       published: true,
       featuredImage: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80",
-      tags: ["BIM", "Technology", "Drones"]
+      tags: ["BIM", "Technology", "Drones"],
+      translations: {
+        pl: {
+          title: "Rola nowoczesnych technologii w inspekcjach i logistyce",
+          category: "Trendy branżowe",
+          excerpt: "Od skanowania dronami po cyfrowe raportowanie — zobacz, jak technologia zmienia przeglądy budynków i transport.",
+          content: `<p class="lead">Cyfrowe inspekcje, pomiary termowizyjne, drony oraz monitoring GPS w transporcie wyznaczają dziś nowe standardy jakości i precyzji.</p><h3>1. Cyfrowe raporty i termowizja</h3><p>Nowoczesna diagnostyka pozwala błyskawicznie wykryć mostki termiczne, zawilgocenia oraz usterki konstrukcyjne.</p><h3>2. Drony i fotogrametria</h3><p>Inspekcje dachów i elewacji z powietrza dostarczają precyzyjnych danych bez konieczności kosztownego rozstawiania rusztowań.</p>`
+        },
+        szl: {
+          title: "Rola nowoczesnych technologiji w kōntrolach i transporcie",
+          category: "Tryndy branżowe",
+          excerpt: "Ôd drōnōw po cyfrowe raporty — ôbejrzyj, jak technologijo zmiynio kōntrole budōnkōw i logistyka.",
+          content: `<p class="lead">Cyfrowe inspekcyje, termowizyjno diagnostyka, drōny i monitoring GPS wyznaczajōm dzisiej nowe standardy precyzyje.</p><h3>1. Cyfrowe raporty i termowizjo</h3><p>Nowoczesno diagnostyka pōmŏgŏ gibko wykryć wilgoć i usterki kōnstrukcyjne.</p><h3>2. Drōny i pomiary z powietrza</h3><p>Kōntrole dachōw i elewacyji z powietrza dajōm dokładne dane bez stawianio rusztowań.</p>`
+        }
+      }
     }
   ];
 
@@ -513,6 +569,11 @@ async function main() {
     });
     if (!existing) {
       await prisma.blogPost.create({ data: post });
+    } else if (!existing.translations || Object.keys(existing.translations).length === 0) {
+      await prisma.blogPost.update({
+        where: { slug: post.slug },
+        data: { translations: post.translations }
+      });
     }
   }
   console.log(`✓ ${blogPosts.length} blog posts seeded.`);

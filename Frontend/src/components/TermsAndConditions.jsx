@@ -26,7 +26,7 @@ const defaultTermsSections = [
     key: "introduction",
     heading: "1. Introduction",
     description:
-      "These Terms & Conditions (\"Terms\") govern your use of the Griffin Construction website (\"Website\") and the services, information, and content provided by Griffin Construction (\"Company\", \"we\", \"our\", \"us\"). By accessing or using our Website, you agree to be bound by these Terms.",
+      "These Terms & Conditions (\"Terms\") govern your use of the Griffin website (\"Website\") and the services, information, and content provided by Griffin (\"Company\", \"we\", \"our\", \"us\"). By accessing or using our Website, you agree to be bound by these Terms.",
   },
   {
     key: "use-of-website",
@@ -38,13 +38,13 @@ const defaultTermsSections = [
     key: "services",
     heading: "3. Services",
     description:
-      "Griffin Construction provides construction, real estate development, and related services. The information on the Website is for general informational purposes only and does not constitute a binding offer or contract.",
+      "Griffin provides real estate brokership, trading estates, building inspections, and transport & logistics services. The information on the Website is for general informational purposes only and does not constitute a binding offer or contract.",
   },
   {
     key: "intellectual-property",
     heading: "4. Intellectual Property",
     description:
-      "All content on this Website, including text, images, logos, graphics, and design, is the property of Griffin Construction or its licensors and is protected by applicable copyright, trademark, and intellectual property laws. You may not reproduce, distribute, or use any content without prior written permission.",
+      "All content on this Website, including text, images, logos, graphics, and design, is the property of Griffin or its licensors and is protected by applicable copyright, trademark, and intellectual property laws. You may not reproduce, distribute, or use any content without prior written permission.",
   },
   {
     key: "user-submissions",
@@ -68,7 +68,7 @@ const defaultTermsSections = [
     key: "limitation-of-liability",
     heading: "8. Limitation of Liability",
     description:
-      "To the fullest extent permitted by law, Griffin Construction shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the Website or our services.",
+      "To the fullest extent permitted by law, Griffin shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the Website or our services.",
   },
   {
     key: "changes-to-terms",

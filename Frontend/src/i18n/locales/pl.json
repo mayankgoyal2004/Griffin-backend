@@ -5,7 +5,7 @@
     "services": "Usługi",
     "projects": "Projekty",
     "team": "Zespół",
-    "blog": "Blog",
+    "blog": "Aktualności",
     "contact": "Kontakt",
     "getQuote": "Wycena",
     "menu": "Menu",
@@ -38,14 +38,14 @@
     "kicker": "BUDUJEMY PRZYSZŁOŚĆ",
     "headlineLine1": "Twój Dom,",
     "headlineLine2": "Nasza Pasja.",
-    "subtitle": "Kompleksowe rozwiązania budowlane dla inwestycji mieszkaniowych, komercyjnych i infrastrukturalnych.",
+    "subtitle": "Profesjonalne pośrednictwo nieruchomości, obrót gruntami, przeglądy budowlane oraz niezawodny transport i logistyka.",
     "ctaPrimary": "Poznaj usługi",
     "ctaSecondary": "Poproś o wycenę"
   },
   "services": {
     "kicker": "CO ROBIMY",
     "heading": "Poznaj Nasze Usługi",
-    "subtitle": "Łączymy miejsca, ludzi i możliwości dzięki niezawodnym i nowoczesnym rozwiązaniom budowlanym.",
+    "subtitle": "Łączymy kupujących, sprzedających i biznes dzięki pośrednictwu nieruchomości, rzetelnym inspekcjom budynków oraz usługom transportowym.",
     "learnMore": "Dowiedz się więcej",
     "allServices": "Wszystkie usługi",
     "overview": "Przegląd",
@@ -56,7 +56,7 @@
   },
   "about": {
     "kicker": "O firmie Griffin",
-    "heading": "Partner Budowlany Oparty na Sile i Zaufaniu",
+    "heading": "Zaufany Partner w Pośrednictwie Nieruchomości, Inspekcjach i Transporcie",
     "learnMore": "Dowiedz się więcej"
   },
   "projects": {
@@ -121,13 +121,40 @@
   },
   "blog": {
     "kicker": "WIEDZA I AKTUALNOŚCI",
-    "heading": "Aktualności Budowlane",
-    "subtitle": "Artykuły eksperckie, aktualizacje projektów i spojrzenie inżynierskie.",
+    "heading": "Rynek Nieruchomości i Aktualności",
+    "subtitle": "Eksperckie artykuły o obrocie nieruchomościami, inspekcjach technicznych i logistyce transportu.",
     "readArticle": "Czytaj artykuł",
+    "readFullArticle": "Czytaj cały artykuł",
+    "readMore": "Czytaj dalej",
     "minRead": "min czytania",
     "allPosts": "Wszystkie",
     "featured": "Wyróżnione",
-    "noPosts": "Nie znaleziono artykułów."
+    "noPosts": "Nie znaleziono artykułów.",
+    "latestArticles": "Najnowsze artykuły",
+    "showingOne": "Wyświetlono {{count}} artykuł",
+    "showingMany": "Wyświetlono {{count}} artykułów",
+    "allHighlighted": "Wszystkie pasujące artykuły są wyróżnione powyżej.",
+    "noMatching": "Brak artykułów spełniających wybrane kryteria.",
+    "clearFilters": "Wyczyść filtry i pokaż wszystkie artykuły",
+    "searchTitle": "Szukaj artykułów",
+    "searchPlaceholder": "Szukaj tematów, artykułów...",
+    "categoriesTitle": "Kategorie",
+    "popularPostsTitle": "Popularne wpisy",
+    "newsletterTitle": "Zapisz się do newslettera",
+    "newsletterDesc": "Otrzymuj najnowsze artykuły, aktualizacje rynkowe i porady ekspertów prosto na swoją skrzynkę.",
+    "newsletterPlaceholder": "Wpisz adres e-mail",
+    "newsletterSuccess": "Dziękujemy za zapisanie się!",
+    "newsletterError": "Nie udało się zapisać. Spróbuj ponownie.",
+    "closeArticle": "Zamknij artykuł",
+    "categoryLabel": "Kategoria:",
+    "categories": {
+      "all": "Wszystkie artykuły",
+      "Construction": "Budownictwo",
+      "Real Estate": "Nieruchomości",
+      "Project Management": "Zarządzanie projektami",
+      "Industry Trends": "Trendy branżowe",
+      "Sustainability": "Zrównoważony rozwój"
+    }
   },
   "legal": {
     "lastUpdated": "OSTATNIA AKTUALIZACJA",
@@ -142,12 +169,12 @@
     "ourServices": "Nasze usługi",
     "contactUs": "Kontakt",
     "newsletterTitle": "Newsletter",
-    "newsletterDesc": "Zapisz się, aby otrzymywać aktualności o projektach i porady budowlane.",
+    "newsletterDesc": "Zapisz się, aby otrzymywać oferty nieruchomości, porady inspekcyjne i aktualności rynkowe.",
     "newsletterPlaceholder": "Wpisz adres e-mail",
     "subscribe": "Subskrybuj",
     "subscribed": "Zapisano!",
     "privacyPolicy": "Polityka prywatności",
     "termsConditions": "Regulamin",
-    "copyright": "© {{year}} Griffin Construction. Wszelkie prawa zastrzeżone."
+    "copyright": "© {{year}} Griffin. Wszelkie prawa zastrzeżone."
   }
 }

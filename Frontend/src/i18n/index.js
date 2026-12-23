@@ -4,14 +4,14 @@ import en from "./locales/en.json";
 import pl from "./locales/pl.json";
 import szl from "./locales/szl.json";
 
-export const SUPPORTED_LANGUAGES = ["en", "pl", "szl"];
-export const DEFAULT_LANGUAGE = "en";
+export const SUPPORTED_LANGUAGES = ["pl", "szl", "en"];
+export const DEFAULT_LANGUAGE = "pl";
 export const LANG_STORAGE_KEY = "griffin_lang";
 
 export const LANGUAGE_META = [
-  { code: "en", short: "EN", label: "English" },
   { code: "pl", short: "PL", label: "Polski" },
   { code: "szl", short: "SZL", label: "Ślōnsko godka" },
+  { code: "en", short: "EN", label: "English" },
 ];
 
 export function extractLangFromPath(pathname = "/") {

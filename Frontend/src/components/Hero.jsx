@@ -25,7 +25,7 @@ export default function Hero({ pageData: initialPageData, onOpenQuote }) {
   const statsBarRef = useRef(null);
   const [pageData, setPageData] = useState(initialPageData);
 
-  usePageSeo(pageData, 'Griffin Construction | Building a Stronger Tomorrow', pageData?.subtitle);
+  usePageSeo(pageData, 'Griffin | Real Estate Brokership, Inspections & Transport', pageData?.subtitle);
 
   useEffect(() => {
     if (initialPageData) {
@@ -167,7 +167,7 @@ export default function Hero({ pageData: initialPageData, onOpenQuote }) {
         <img
           ref={bgImgRef}
           src={bgImage}
-          alt={heading || "Griffin Construction Artwork"}
+          alt={heading || "Griffin Artwork"}
           className="w-full h-full object-cover object-[78%_top] sm:object-[82%_top] md:object-[96%_top] lg:object-[98%_top] xl:object-[96%_top]"
         />
 

@@ -94,7 +94,7 @@ export const BLOG_POSTS = [
     popular: true,
     image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
     excerpt:
-      'Key factors to consider when selecting a reliable construction company for your next project.',
+      'Key factors to consider when selecting a reliable brokership and inspection partner for your estate transaction.',
     content: `
       <p class="lead">Choosing the right general contractor or design-build firm is the single most critical decision determining project quality, safety, schedule fidelity, and financial outcome.</p>
       
@@ -221,16 +221,16 @@ export const BLOG_POSTS = [
 ];
 
 const CATEGORIES = [
-  { label: 'All Articles', count: 18, icon: Sparkles },
-  { label: 'Construction', count: 12, icon: HardHat },
-  { label: 'Real Estate', count: 8, icon: Building2 },
-  { label: 'Project Management', count: 5, icon: Layers },
-  { label: 'Industry Trends', count: 7, icon: TrendingUp },
-  { label: 'Sustainability', count: 6, icon: Leaf },
+  { key: 'All Articles', labelKey: 'blog.categories.all', count: 18, icon: Sparkles },
+  { key: 'Construction', labelKey: 'blog.categories.Construction', count: 12, icon: HardHat },
+  { key: 'Real Estate', labelKey: 'blog.categories.Real Estate', count: 8, icon: Building2 },
+  { key: 'Project Management', labelKey: 'blog.categories.Project Management', count: 5, icon: Layers },
+  { key: 'Industry Trends', labelKey: 'blog.categories.Industry Trends', count: 7, icon: TrendingUp },
+  { key: 'Sustainability', labelKey: 'blog.categories.Sustainability', count: 6, icon: Leaf },
 ];
 
 export default function Blog() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [postsList, setPostsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All Articles');
@@ -244,7 +244,7 @@ export default function Blog() {
   const [newsletterError, setNewsletterError] = useState('');
   const [pageData, setPageData] = useState(null);
 
-  usePageSeo(pageData, 'Blog & Insights', 'Industry perspectives and modern engineering practices from Griffin Construction.');
+  usePageSeo(pageData, t('blog.heading'), t('blog.subtitle'));
 
   useEffect(() => {
     let isMounted = true;
@@ -281,20 +281,21 @@ export default function Blog() {
           else if (cat.includes('trend')) catIcon = TrendingUp;
           else if (cat.includes('sustain')) catIcon = Leaf;
 
+          const dateLocale = i18n.language === 'pl' || i18n.language === 'szl' ? 'pl-PL' : 'en-US';
           return {
             id: post.id || post.slug,
             title: post.title,
             slug: post.slug,
-            category: post.category || 'Construction',
+            category: post.category || t('blog.categories.Construction'),
             categoryIcon: catIcon,
             date: post.publication_date
-              ? new Date(post.publication_date).toLocaleDateString('en-US', {
+              ? new Date(post.publication_date).toLocaleDateString(dateLocale, {
                   month: 'short',
                   day: 'numeric',
                   year: 'numeric',
                 })
-              : 'Recent',
-            readTime: `${post.reading_time || 5} min read`,
+              : '',
+            readTime: `${post.reading_time || 5} ${t('blog.minRead')}`,
             featured: post.featured || false,
             popular: post.featured || false,
             image:
@@ -325,13 +326,23 @@ export default function Blog() {
     };
   }, [i18n.language]);
 
+  const matchesCategoryKey = (postCat, catKey) => {
+    if (catKey === 'All Articles') return true;
+    const catObj = CATEGORIES.find((c) => c.key === catKey);
+    const pCat = (postCat || '').toLowerCase();
+    const enMatch = pCat.includes(catKey.toLowerCase()) || catKey.toLowerCase().includes(pCat);
+    if (enMatch) return true;
+    if (catObj) {
+      const trLabel = t(catObj.labelKey).toLowerCase();
+      return pCat.includes(trLabel) || trLabel.includes(pCat);
+    }
+    return false;
+  };
+
   // Filter posts based on category and search query
   const filteredPosts = useMemo(() => {
     return postsList.filter((post) => {
-      const matchesCategory =
-        activeCategory === 'All Articles' ||
-        post.category.toLowerCase().includes(activeCategory.toLowerCase()) ||
-        activeCategory.toLowerCase().includes(post.category.toLowerCase());
+      const matchesCategory = matchesCategoryKey(post.category, activeCategory);
       const matchesSearch =
         !searchQuery.trim() ||
         post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -339,23 +350,18 @@ export default function Blog() {
         post.category.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery, postsList]);
+  }, [activeCategory, searchQuery, postsList, i18n.language]);
 
   // Dynamic Categories with accurate live article counts
   const displayCategories = useMemo(() => {
     return CATEGORIES.map((cat) => {
-      let count = 0;
-      if (cat.label === 'All Articles') {
-        count = postsList.length;
-      } else {
-        count = postsList.filter((p) =>
-          (p.category || '').toLowerCase().includes(cat.label.toLowerCase()) ||
-          cat.label.toLowerCase().includes((p.category || '').toLowerCase())
-        ).length;
-      }
-      return { ...cat, count };
+      const count =
+        cat.key === 'All Articles'
+          ? postsList.length
+          : postsList.filter((p) => matchesCategoryKey(p.category, cat.key)).length;
+      return { ...cat, label: t(cat.labelKey), count };
     });
-  }, [postsList]);
+  }, [postsList, i18n.language]);
 
   // When filtering or searching, don't pin a separate featured card
   const isFiltering = activeCategory !== 'All Articles' || searchQuery.trim().length > 0;
@@ -389,10 +395,10 @@ export default function Blog() {
     try {
       const res = await apiClient.subscribeNewsletter(newsletterEmail.trim(), 'blog');
       setNewsletterSubscribed(true);
-      setNewsletterMessage(res?.message || 'Thank you for subscribing!');
+      setNewsletterMessage(res?.message || t('blog.newsletterSuccess'));
       setNewsletterEmail('');
     } catch (err) {
-      setNewsletterError(err.message || 'Could not subscribe. Please try again.');
+      setNewsletterError(err.message || t('blog.newsletterError'));
     } finally {
       setNewsletterLoading(false);
     }
@@ -427,22 +433,26 @@ export default function Blog() {
         {/* Banner Text Content */}
         <div className="max-w-[1240px] w-full mx-auto px-5 sm:px-8 relative z-10 py-10 sm:py-12 md:py-16">
           <div className="max-w-[480px]">
-            {/* Kicker: — OUR BLOG — */}
+            {/* Kicker */}
             <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#d88918] mb-2.5 sm:mb-3">
               <span className="w-6 sm:w-8 h-[1.5px] bg-[#d88918]" />
-              <span>OUR BLOG</span>
+              <span>{t('blog.kicker')}</span>
               <span className="w-6 sm:w-8 h-[1.5px] bg-[#d88918]" />
             </div>
 
-            {/* Heading: Insights & Updates */}
+            {/* Heading */}
             <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-[44px] text-[#0c1f38] tracking-tight leading-[1.12] mb-3">
-              {pageData?.heading || 'Insights & Updates'}
+              {i18n.language !== 'en' && pageData?.heading === 'Insights & Updates'
+                ? t('blog.heading')
+                : pageData?.heading || t('blog.heading')}
             </h1>
 
             {/* Subtitle */}
             <p className="text-xs sm:text-sm md:text-[15px] text-[#556477] leading-relaxed max-w-[430px]">
-              {pageData?.subtitle ||
-                'Stay informed with the latest trends, expert insights, and updates from the world of construction and real estate.'}
+              {i18n.language !== 'en' &&
+              (!pageData?.subtitle || pageData.subtitle.startsWith('Stay informed with the latest trends'))
+                ? t('blog.subtitle')
+                : pageData?.subtitle || t('blog.subtitle')}
             </p>
 
             {/* Description (from CMS) */}
@@ -461,13 +471,13 @@ export default function Blog() {
           <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar scroll-smooth">
             {displayCategories.map((cat) => {
               const Icon = cat.icon;
-              const isActive = activeCategory.toLowerCase() === cat.label.toLowerCase();
+              const isActive = activeCategory.toLowerCase() === cat.key.toLowerCase();
               return (
                 <button
-                  key={cat.label}
+                  key={cat.key}
                   type="button"
                   onClick={() => {
-                    setActiveCategory(cat.label);
+                    setActiveCategory(cat.key);
                     setCurrentPage(1);
                   }}
                   className={`flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 ${
@@ -523,7 +533,7 @@ export default function Blog() {
                         {/* Featured Badge */}
                         <div className="absolute top-4 left-4 bg-[#d88918] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 uppercase tracking-wider">
                           <Sparkles className="w-3 h-3 fill-white" />
-                          <span>Featured</span>
+                          <span>{t('blog.featured')}</span>
                         </div>
                       </div>
 
@@ -558,7 +568,7 @@ export default function Blog() {
                             onClick={() => setSelectedArticle(featuredPost)}
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#d88918] text-white text-xs sm:text-sm font-semibold hover:bg-[#c27912] shadow-[0_4px_14px_rgba(216,137,24,0.35)] transition-all cursor-pointer group-hover:gap-3"
                           >
-                            <span>Read Full Article</span>
+                            <span>{t('blog.readFullArticle')}</span>
                             <ArrowRight className="w-4 h-4 stroke-[2.2]" />
                           </button>
                         </div>
@@ -571,19 +581,19 @@ export default function Blog() {
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <h2 className="font-serif font-extrabold text-2xl sm:text-[26px] text-[#0c1f38] tracking-tight">
-                      Latest Articles
+                      {t('blog.latestArticles')}
                     </h2>
                     <span className="text-xs text-[#718298] font-medium">
-                      Showing {gridPosts.length} {gridPosts.length === 1 ? 'article' : 'articles'}
+                      {gridPosts.length === 1
+                        ? t('blog.showingOne', { count: gridPosts.length })
+                        : t('blog.showingMany', { count: gridPosts.length })}
                     </span>
                   </div>
 
                   {gridPosts.length === 0 ? (
                     <div className="bg-white rounded-2xl border border-[#e8dfd3] p-10 text-center">
                       <p className="text-sm text-[#718298] mb-3">
-                        {featuredPost
-                          ? 'All matching articles are highlighted above.'
-                          : 'No articles match your current selection.'}
+                        {featuredPost ? t('blog.allHighlighted') : t('blog.noMatching')}
                       </p>
                       <button
                         type="button"
@@ -593,7 +603,7 @@ export default function Blog() {
                         }}
                         className="text-xs font-semibold text-[#d88918] underline hover:text-[#b46e0e]"
                       >
-                        Clear filters &amp; view all articles
+                        {t('blog.clearFilters')}
                       </button>
                     </div>
                   ) : (
@@ -651,7 +661,7 @@ export default function Blog() {
                                 onClick={() => setSelectedArticle(post)}
                                 className="inline-flex items-center gap-1 text-xs font-bold text-[#d88918] hover:text-[#b46e0e] transition-colors group-hover:gap-2 cursor-pointer"
                               >
-                                <span>Read More</span>
+                                <span>{t('blog.readMore')}</span>
                                 <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
                               </button>
                             </div>
@@ -710,14 +720,14 @@ export default function Blog() {
             {/* WIDGET 1: SEARCH ARTICLES */}
             <div className="bg-white rounded-2xl border border-[#e8dfd3] p-5 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
               <h3 className="font-serif font-bold text-lg text-[#0c1f38] mb-3">
-                Search Articles
+                {t('blog.searchTitle')}
               </h3>
               <div className="relative flex items-center">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search for topics, articles..."
+                  placeholder={t('blog.searchPlaceholder')}
                   className="w-full bg-[#fcfaf7] border border-[#e4dcce] rounded-xl pl-3.5 pr-11 py-2.5 text-xs text-[#111d2c] placeholder-[#8d9cae] focus:outline-none focus:border-[#d88918] focus:ring-2 focus:ring-[#d88918]/20 transition-all"
                 />
                 <button
@@ -733,18 +743,18 @@ export default function Blog() {
             {/* WIDGET 2: CATEGORIES LIST with count badges */}
             <div className="bg-white rounded-2xl border border-[#e8dfd3] p-5 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
               <h3 className="font-serif font-bold text-lg text-[#0c1f38] mb-4">
-                Categories
+                {t('blog.categoriesTitle')}
               </h3>
               <div className="space-y-2">
                 {displayCategories.slice(1).map((cat) => {
                   const Icon = cat.icon;
-                  const isActive = activeCategory.toLowerCase() === cat.label.toLowerCase();
+                  const isActive = activeCategory.toLowerCase() === cat.key.toLowerCase();
                   return (
                     <button
-                      key={cat.label}
+                      key={cat.key}
                       type="button"
                       onClick={() => {
-                        setActiveCategory(cat.label);
+                        setActiveCategory(cat.key);
                         setCurrentPage(1);
                       }}
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
@@ -769,7 +779,7 @@ export default function Blog() {
             {/* WIDGET 3: POPULAR POSTS (3 Thumbnail Rows matching Reference) */}
             <div className="bg-white rounded-2xl border border-[#e8dfd3] p-5 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
               <h3 className="font-serif font-bold text-lg text-[#0c1f38] mb-4">
-                Popular Posts
+                {t('blog.popularPostsTitle')}
               </h3>
               <div className="space-y-4">
                 {popularPosts.map((post) => (
@@ -809,17 +819,17 @@ export default function Blog() {
                 </div>
 
                 <h3 className="font-serif font-bold text-lg text-white mb-2">
-                  Subscribe to Our Newsletter
+                  {t('blog.newsletterTitle')}
                 </h3>
 
                 <p className="text-xs text-slate-300/90 leading-relaxed mb-5">
-                  Get the latest articles, project updates, and industry insights directly in your inbox.
+                  {t('blog.newsletterDesc')}
                 </p>
 
                 {newsletterSubscribed ? (
                   <div className="flex items-center gap-2 p-3 bg-emerald-500/20 border border-emerald-400/40 rounded-xl text-emerald-300 text-xs font-semibold">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>{newsletterMessage || 'Thank you for subscribing!'}</span>
+                    <span>{newsletterMessage || t('blog.newsletterSuccess')}</span>
                   </div>
                 ) : (
                   <form onSubmit={handleNewsletterSubmit} className="space-y-2">
@@ -828,7 +838,7 @@ export default function Blog() {
                         type="email"
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
-                        placeholder="Enter your email"
+                        placeholder={t('blog.newsletterPlaceholder')}
                         required
                         disabled={newsletterLoading}
                         className="w-full bg-white text-[#0c1f38] placeholder-slate-400 text-xs rounded-xl pl-3.5 pr-11 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#f2ae38] disabled:opacity-75"
@@ -928,13 +938,13 @@ export default function Blog() {
 
               {/* Footer CTA */}
               <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-[#718298]">Category: <strong>{selectedArticle.category}</strong></span>
+                <span className="text-xs text-[#718298]">{t('blog.categoryLabel')} <strong>{selectedArticle.category}</strong></span>
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
                   className="px-5 py-2 rounded-xl bg-[#d88918] text-white text-xs font-bold hover:bg-[#be7610] transition-colors"
                 >
-                  Close Article
+                  {t('blog.closeArticle')}
                 </button>
               </div>
             </div>

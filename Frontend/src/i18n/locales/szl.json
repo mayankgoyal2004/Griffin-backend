@@ -5,7 +5,7 @@
     "services": "Usługi",
     "projects": "Projekty",
     "team": "Kamraty",
-    "blog": "Blog",
+    "blog": "Nowiny",
     "contact": "Kōntakt",
     "getQuote": "Wycena",
     "menu": "Meni",
@@ -38,14 +38,14 @@
     "kicker": "BUDUJYMY PRZISZŁOŚĆ",
     "headlineLine1": "Twōj Dōm,",
     "headlineLine2": "Naszo Robota.",
-    "subtitle": "Solidne rozwiōnzania budowlane do budōw miyszkaniowych, kōmercyjnych i infrastruktury.",
+    "subtitle": "Pewne pośrednictwo niyruchōmości, handel grōntami, kōntrole budōnkōw a rzetelny transport i logistyka.",
     "ctaPrimary": "Poznej usługi",
     "ctaSecondary": "Poproś ô wycena"
   },
   "services": {
     "kicker": "CO ROBIYMY",
     "heading": "Poznej Nasze Usługi",
-    "subtitle": "Łōnczymy place, ludzi i szanse bez pewne a nowoczesne rozwiōnzania budowlane.",
+    "subtitle": "Łōnczymy kupujōncych, przedŏwajōncych i firmy bez pośrednictwo niyruchōmości, kōntrole budōnkōw a transport.",
     "learnMore": "Dowiedz sie wiyncyj",
     "allServices": "Wszyjske usługi",
     "overview": "Przeglōnd",
@@ -56,7 +56,7 @@
   },
   "about": {
     "kicker": "Ô firmie Griffin",
-    "heading": "Budowlany Partner Ôparty na Sile i Zaufaniu",
+    "heading": "Zaufany Partner w Niyruchōmościach, Kōntrolach i Transporcie",
     "learnMore": "Dowiedz sie wiyncyj"
   },
   "projects": {
@@ -121,13 +121,40 @@
   },
   "blog": {
     "kicker": "WIEDZA I NOWINY",
-    "heading": "Budowlane Nowiny",
-    "subtitle": "Ekspercke artykuły, wieści z budōw i spojrzynie inżynierōw.",
+    "heading": "Nowiny ô Niyruchōmościach i Kōntrolach",
+    "subtitle": "Ekspercke artykuły ô handlu niyruchōmościami, inspekcyjach technicznych a transporcie.",
     "readArticle": "Czytej artykuł",
+    "readFullArticle": "Czytej cołki artykuł",
+    "readMore": "Czytej dalij",
     "minRead": "min czytania",
     "allPosts": "Wszyjske",
     "featured": "Wyrōżniōne",
-    "noPosts": "Niy znejdziono żŏdnych artykułōw."
+    "noPosts": "Niy znejdziono żŏdnych artykułōw.",
+    "latestArticles": "Nojnowsze artykuły",
+    "showingOne": "Pokŏzano {{count}} artykuł",
+    "showingMany": "Pokŏzano {{count}} artykułōw",
+    "allHighlighted": "Wszyjske pasujōnce artykuły sōm wyrōżniōne wyżyj.",
+    "noMatching": "Brak artykułōw do wybranych filtrōw.",
+    "clearFilters": "Wyczyść filtry i pokoż wszyjske artykuły",
+    "searchTitle": "Szukej artykułōw",
+    "searchPlaceholder": "Szukej tymatōw, artykułōw...",
+    "categoriesTitle": "Kategoryje",
+    "popularPostsTitle": "Popularne wpisy",
+    "newsletterTitle": "Zapisz sie do newslettera",
+    "newsletterDesc": "Dostŏwej nojnowsze artykuły, nowiny z rynku i porady ekspertōw prosto na swoja skrzińka.",
+    "newsletterPlaceholder": "Wpisz adres e-mail",
+    "newsletterSuccess": "Dziynkujymy za zapisanie sie!",
+    "newsletterError": "Niy udało sie zapisać. Sprōbuj jeszcze rŏz.",
+    "closeArticle": "Zawrzij artykuł",
+    "categoryLabel": "Kategoryjo:",
+    "categories": {
+      "all": "Wszyjske artykuły",
+      "Construction": "Budownictwo",
+      "Real Estate": "Niyruchōmości",
+      "Project Management": "Zarzōndzanie projektami",
+      "Industry Trends": "Tryndy branżowe",
+      "Sustainability": "Ekologijo i rozwōj"
+    }
   },
   "legal": {
     "lastUpdated": "ÔSTATNIO AKTUALIZACYJO",
@@ -142,12 +169,12 @@
     "ourServices": "Nasze usługi",
     "contactUs": "Kōntakt",
     "newsletterTitle": "Newsletter",
-    "newsletterDesc": "Zapisz sie, coby dostŏwać wieści ô projektach i porady budowlane.",
+    "newsletterDesc": "Zapisz sie, coby dostŏwać ôferty niyruchōmości, porady kōntrolne i nowiny z rynku.",
     "newsletterPlaceholder": "Wpisz adres e-mail",
     "subscribe": "Zapisz sie",
     "subscribed": "Zapisano!",
     "privacyPolicy": "Polityka prywatności",
     "termsConditions": "Regulamin",
-    "copyright": "© {{year}} Griffin Construction. Wszyjske prawa zastrzeżōne."
+    "copyright": "© {{year}} Griffin. Wszyjske prawa zastrzeżōne."
   }
 }

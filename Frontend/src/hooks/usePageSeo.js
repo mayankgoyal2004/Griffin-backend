@@ -4,7 +4,7 @@ import i18n, { SUPPORTED_LANGUAGES, buildLocalizedPath, stripLangPrefix } from '
 /**
  * Dynamically updates document.title and <meta> tags in <head> based on CMS pageData
  */
-export function usePageSeo(pageData, fallbackTitle = 'Griffin Construction', fallbackDesc = '') {
+export function usePageSeo(pageData, fallbackTitle = 'Griffin', fallbackDesc = '') {
   useEffect(() => {
     if (!pageData) return;
 
@@ -15,7 +15,7 @@ export function usePageSeo(pageData, fallbackTitle = 'Griffin Construction', fal
       pageData.heading ||
       pageData.title ||
       fallbackTitle;
-    const finalTitle = title.toLowerCase().includes('griffin') ? title : `${title} | Griffin Construction`;
+    const finalTitle = title.toLowerCase().includes('griffin') ? title : `${title} | Griffin`;
     document.title = finalTitle;
 
     // Helper to update or create a <meta> tag

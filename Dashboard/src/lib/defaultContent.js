@@ -12,9 +12,9 @@ export const NAV_ITEMS = [
 ];
 
 export const SITE_DEFAULTS = {
-  company_name: "Griffin Construction",
+  company_name: "Griffin",
   company_description:
-    "Griffin Construction designs, builds and delivers residential, commercial and infrastructure projects with the precision of a craftsman and the strength of a griffin.",
+    "Griffin is a trusted brokership partner specializing in trading estates, certified building inspections, and reliable transport & logistics.",
   phone: "+91 98200 00000",
   email: "info@griffinconstruction.com",
   address: "Griffin House, 4th Floor, Business Park, Mumbai 400051",
@@ -29,8 +29,8 @@ export const SITE_DEFAULTS = {
   linkedin: "",
   youtube: "",
   footer_description:
-    "A premium construction and real estate partner for clients who value craft, clarity and long-term value.",
-  copyright_text: "© {year} Griffin Construction. All rights reserved.",
+    "A trusted brokership partner for trading estates, building inspections, and transport services.",
+  copyright_text: "© {year} Griffin. All rights reserved.",
   show_projects: true,
 };
 
@@ -42,7 +42,7 @@ export const HOME_DEFAULTS = {
   hero_primary_link: "/projects",
   about_heading: "Two decades of building with intent",
   about_description:
-    "Griffin Construction began as a single-site contractor and grew into a full-service development partner. We plan carefully, build honestly and hand over work we are proud to sign.",
+    "Griffin specializes in real estate brokership, estate trading, certified building inspections, and dependable transport & logistics.",
   about_stats: [
     { value: "24+", label: "Years building" },
     { value: "180+", label: "Projects delivered" },

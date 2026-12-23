@@ -38,14 +38,14 @@
     "kicker": "BUILDING TOMORROW",
     "headlineLine1": "Your Nest,",
     "headlineLine2": "Our Business.",
-    "subtitle": "Construction solutions for residential, commercial and infrastructure projects.",
+    "subtitle": "Trusted brokership for trading estates, certified building inspections, and reliable transport & logistics.",
     "ctaPrimary": "Explore Services",
     "ctaSecondary": "Request a Quote"
   },
   "services": {
     "kicker": "WHAT WE DO",
     "heading": "Explore Our Services",
-    "subtitle": "We connect places, people and opportunities through reliable and modern construction solutions.",
+    "subtitle": "We connect buyers, sellers, and businesses through real estate brokership, building inspections, and dependable transport.",
     "learnMore": "Learn More",
     "allServices": "All Services",
     "overview": "Overview",
@@ -56,7 +56,7 @@
   },
   "about": {
     "kicker": "About Griffin",
-    "heading": "A Construction Partner Built on Strength & Trust",
+    "heading": "A Trusted Partner in Real Estate, Inspections & Transport",
     "learnMore": "Learn More"
   },
   "projects": {
@@ -121,13 +121,40 @@
   },
   "blog": {
     "kicker": "INSIGHTS & NEWS",
-    "heading": "Construction Insights",
-    "subtitle": "Expert articles, project updates, and engineering perspectives.",
+    "heading": "Market Insights & Updates",
+    "subtitle": "Expert articles on real estate brokership, building inspections, and transport logistics.",
     "readArticle": "Read Article",
+    "readFullArticle": "Read Full Article",
+    "readMore": "Read More",
     "minRead": "min read",
     "allPosts": "All",
     "featured": "Featured",
-    "noPosts": "No articles found."
+    "noPosts": "No articles found.",
+    "latestArticles": "Latest Articles",
+    "showingOne": "Showing {{count}} article",
+    "showingMany": "Showing {{count}} articles",
+    "allHighlighted": "All matching articles are highlighted above.",
+    "noMatching": "No articles match your current selection.",
+    "clearFilters": "Clear filters & view all articles",
+    "searchTitle": "Search Articles",
+    "searchPlaceholder": "Search for topics, articles...",
+    "categoriesTitle": "Categories",
+    "popularPostsTitle": "Popular Posts",
+    "newsletterTitle": "Subscribe to Our Newsletter",
+    "newsletterDesc": "Get the latest articles, market updates, and industry insights directly in your inbox.",
+    "newsletterPlaceholder": "Enter your email",
+    "newsletterSuccess": "Thank you for subscribing!",
+    "newsletterError": "Could not subscribe. Please try again.",
+    "closeArticle": "Close Article",
+    "categoryLabel": "Category:",
+    "categories": {
+      "all": "All Articles",
+      "Construction": "Construction",
+      "Real Estate": "Real Estate",
+      "Project Management": "Project Management",
+      "Industry Trends": "Industry Trends",
+      "Sustainability": "Sustainability"
+    }
   },
   "legal": {
     "lastUpdated": "LAST UPDATED",
@@ -142,12 +169,12 @@
     "ourServices": "Our Services",
     "contactUs": "Contact Us",
     "newsletterTitle": "Newsletter",
-    "newsletterDesc": "Subscribe for project updates and construction insights.",
+    "newsletterDesc": "Subscribe for estate listings, inspection tips, and market insights.",
     "newsletterPlaceholder": "Enter your email",
     "subscribe": "Subscribe",
     "subscribed": "Subscribed!",
     "privacyPolicy": "Privacy Policy",
     "termsConditions": "Terms & Conditions",
-    "copyright": "© {{year}} Griffin Construction. All rights reserved."
+    "copyright": "© {{year}} Griffin. All rights reserved."
   }
 }
